@@ -1,0 +1,15 @@
+LearnEase update scope
+=====================
+
+This update adds:
+- A notification bell beside the existing profile image on portal forms that use PortalRuntime.Attach.
+- Per-account notifications stored in the existing LocalApplicationData/LearnEase/learnease-data.json data file.
+- Notifications when records are created or their status changes.
+- A notification list with mark-selected-as-read and mark-all-as-read actions.
+- A profile context menu on the existing profile image: View Profile, Edit Profile, and Log Out.
+- Edit Profile supports full name, email, and optional password change (current password is checked when changing password).
+
+No Settings or Accessibility functionality was added. Existing Designer layouts were not edited.
+
+Build verification note:
+The source archive was modified, but this environment does not have the .NET SDK installed, so a Windows WinForms compile/run test could not be performed here. Open LearnEase.slnx in Visual Studio on Windows and build the solution to verify against your installed .NET 10 Windows Desktop SDK and Guna.UI2 package.

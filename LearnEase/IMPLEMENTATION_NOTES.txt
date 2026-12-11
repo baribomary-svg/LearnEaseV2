@@ -1,0 +1,41 @@
+LearnEase WinForms - functionality pass
+========================================
+
+DESIGN PRESERVATION
+- All existing *.Designer.cs, *.resx, images, and form layouts are preserved.
+- Functionality is added in code-behind and AppServices.cs. No controls were repositioned or restyled in the Designer files.
+
+IMPLEMENTED
+- Role selection and login for Admin, Parent, and Teacher.
+- Parent sign-up from the login screen with full name, email, contact number, and password confirmation.
+- Sample accounts for first launch (see below).
+- Role-based navigation between the existing forms, replacing the current portal screen with a short fade transition instead of stacking screens.
+- Portal exit returns to the login screen; static labels and status badges are not wired as action buttons.
+- The school-year selector lists actual school years; press Enter while it is focused to view matching records.
+- Persistent local JSON data store for learner, enrollment, session, payment, resource, document, progress, and message records.
+- Dedicated learner, enrollment, staff, session-booking, document-upload, and progress-entry forms with input validation.
+- Review and update record status; reschedule and confirm actions.
+- Upload documents into the user's local LearnEase Documents folder.
+- CSV export and Enter-key search for the current screen's records; Enter in Messages sends the composed message.
+- Read Guide opens the guide title and text already present in the card.
+- SQL Server schema for the full system, including AppUsers and parent-specific ParentProfiles, is provided in LearnEaseSchema.sql.
+- For an existing LearnEaseDb, run ParentSignUpMigration.sql to update parent signup support only; it does not create or rebuild the database.
+
+DEMO LOGIN
+Admin:   admin@learnease.com   / Admin123!
+Parent:  parent@learnease.com  / Parent123!
+Teacher: teacher@learnease.com / Teacher123!
+
+DATA LOCATION
+%LOCALAPPDATA%\LearnEase\learnease-data.json
+Uploaded documents: %LOCALAPPDATA%\LearnEase\Documents\
+SQL Server schema: LearnEaseSchema.sql (initial full database setup).
+Parent sign-up update only: ParentSignUpMigration.sql (run against an existing LearnEaseDb).
+
+IMPORTANT
+- The WinForms app currently uses the local JSON prototype store; the SQL schema is a separate database design and is not connected to the app yet.
+- This local prototype data store is not a production multi-user server/database.
+- Passwords in the local JSON store are plain text for this prototype and must be replaced with secure password hashing before deployment.
+- Existing dashboard cards retain their original visual layout and display values; saved records can be searched and exported from the relevant screens.
+- The SQL schema has not been applied to a SQL Server instance. Configure a connection and migrate the app's data layer before using SQL as the runtime store.
+- Build verification: LearnEase.csproj built successfully in Visual Studio.

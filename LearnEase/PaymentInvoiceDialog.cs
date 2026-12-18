@@ -14,26 +14,28 @@ internal sealed record PaymentInvoiceCandidate(string RecordId, string LearnerNa
 internal sealed class PaymentInvoiceDialog : Form
 {
     private readonly ComboBox learner = new() { Dock = DockStyle.Fill, DropDownStyle = ComboBoxStyle.DropDownList };
+    private readonly ComboBox category = new() { Dock = DockStyle.Fill, DropDownStyle = ComboBoxStyle.DropDownList };
     private readonly NumericUpDown amount = new()
     {
         Dock = DockStyle.Fill,
         DecimalPlaces = 2,
-        Minimum = 0.01m,
+        Minimum = 0m,
         Maximum = 999999999.99m,
-        Value = 100m,
+        Value = 0m,
         ThousandsSeparator = true
     };
-    private readonly TextBox description = new() { Dock = DockStyle.Fill, MaxLength = 200 };
+    private readonly TextBox description = new() { Dock = DockStyle.Fill, MaxLength = 200, PlaceholderText = "e.g. Replacement learning materials" };
 
     public PaymentInvoiceCandidate? SelectedLearner => learner.SelectedItem as PaymentInvoiceCandidate;
+    public string Category => category.SelectedItem?.ToString() ?? "";
     public decimal Amount => amount.Value;
     public string Description => description.Text.Trim();
 
     public PaymentInvoiceDialog(IEnumerable<PaymentInvoiceCandidate> candidates)
     {
-        Text = "Create payment invoice";
-        Width = 560;
-        Height = 300;
+        Text = "Create additional learner charge";
+        Width = 600;
+        Height = 400;
         StartPosition = FormStartPosition.CenterParent;
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
@@ -42,20 +44,34 @@ internal sealed class PaymentInvoiceDialog : Form
         learner.DisplayMember = nameof(PaymentInvoiceCandidate.DisplayName);
         learner.Items.AddRange(candidates.OrderBy(item => item.LearnerName, StringComparer.OrdinalIgnoreCase).Cast<object>().ToArray());
         if (learner.Items.Count > 0) learner.SelectedIndex = 0;
+        category.Items.AddRange(new object[] { "Materials", "Assessment", "Registration", "Other" });
+        category.SelectedIndex = 0;
 
-        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(16), ColumnCount = 2, RowCount = 4 };
-        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 120));
+        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(16), ColumnCount = 2, RowCount = 6 };
+        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 140));
         layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 56));
+        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 48));
         layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 48));
         layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 48));
         layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 72));
         layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        AddField("Learner / parent", learner, 0);
-        AddField("Amount (PHP)", amount, 1);
-        AddField("Description", description, 2);
+        var note = new Label
+        {
+            Dock = DockStyle.Fill,
+            ForeColor = LearnEaseTheme.Navy,
+            Text = "Enrollment invoices are already created during approval. This is a separate optional charge for an enrolled learner.",
+            TextAlign = ContentAlignment.MiddleLeft
+        };
+        layout.Controls.Add(note, 0, 0);
+        layout.SetColumnSpan(note, 2);
+        AddField("Enrolled learner", learner, 1);
+        AddField("Additional charge type", category, 2);
+        AddField("Additional amount (PHP)", amount, 3);
+        AddField("Reason / description", description, 4);
 
         var buttons = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.RightToLeft };
-        var create = new Button { Text = "Create invoice", Width = 120 };
+        var create = new Button { Text = "Create charge", Width = 120 };
         var cancel = new Button { Text = "Cancel", Width = 90, DialogResult = DialogResult.Cancel };
         create.Click += (_, _) =>
         {
@@ -64,9 +80,21 @@ internal sealed class PaymentInvoiceDialog : Form
                 ThemedMessageBox.Show("Select an enrolled learner first.", "Invoice details", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+            if (string.IsNullOrWhiteSpace(Category))
+            {
+                ThemedMessageBox.Show("Choose the category for this additional charge.", "Invoice category required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                category.Focus();
+                return;
+            }
+            if (Amount <= 0m)
+            {
+                ThemedMessageBox.Show("Enter the agreed additional amount, greater than zero.", "Invoice amount required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                amount.Focus();
+                return;
+            }
             if (string.IsNullOrWhiteSpace(Description))
             {
-                ThemedMessageBox.Show("Enter a short description for this invoice.", "Invoice details", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ThemedMessageBox.Show("Enter a clear reason for this additional invoice.", "Invoice details", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 description.Focus();
                 return;
             }
@@ -74,7 +102,7 @@ internal sealed class PaymentInvoiceDialog : Form
         };
         buttons.Controls.Add(create);
         buttons.Controls.Add(cancel);
-        layout.Controls.Add(buttons, 1, 3);
+        layout.Controls.Add(buttons, 1, 5);
         Controls.Add(layout);
         LearnEaseTheme.StyleDialog(this);
         AcceptButton = create;

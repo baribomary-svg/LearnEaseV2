@@ -113,7 +113,7 @@ internal sealed class ResourceEditorDialog : Form
 
 internal sealed class ResourcePreviewDialog : Form
 {
-    public ResourcePreviewDialog(string title, string category, string content)
+    public ResourcePreviewDialog(string title, string category, string content, bool canTrack = false, bool isCompleted = false)
     {
         Text = "LearnEase — Learning guide";
         StartPosition = FormStartPosition.CenterParent;
@@ -164,18 +164,41 @@ internal sealed class ResourcePreviewDialog : Form
             Font = new Font("Segoe UI", 11F),
             ForeColor = Color.FromArgb(67, 87, 112)
         }, 0, 2);
+        var actions = new FlowLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            FlowDirection = FlowDirection.RightToLeft,
+            WrapContents = false,
+            Padding = new Padding(0, 5, 0, 0)
+        };
         var close = new Button
         {
             Text = "Close",
             DialogResult = DialogResult.OK,
-            Anchor = AnchorStyles.Right,
             Size = new Size(100, 38),
             BackColor = Color.White,
             ForeColor = Color.FromArgb(40, 60, 85),
             FlatStyle = FlatStyle.Flat,
             Font = new Font("Segoe UI", 10F)
         };
-        layout.Controls.Add(close, 0, 3);
+        actions.Controls.Add(close);
+        if (canTrack)
+        {
+            var completed = new Button
+            {
+                Text = isCompleted ? "Completed" : "Mark completed",
+                DialogResult = isCompleted ? DialogResult.None : DialogResult.Yes,
+                Enabled = !isCompleted,
+                Size = new Size(160, 38),
+                BackColor = isCompleted ? Color.FromArgb(225, 241, 232) : Color.Navy,
+                ForeColor = isCompleted ? Color.DarkGreen : Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
+                Margin = new Padding(0, 0, 10, 0)
+            };
+            actions.Controls.Add(completed);
+        }
+        layout.Controls.Add(actions, 0, 3);
         Controls.Add(layout);
         AcceptButton = close;
     }

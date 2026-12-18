@@ -1,0 +1,723 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R] /Count 6 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 7716 >>
+stream
+BT /F2 16 Tf 0 g 1 0 0 1 24 580 Tm (Test Cases and Results) Tj ET
+BT /F1 8.5 Tf 0 g 1 0 0 1 24 559 Tm (LearnEase System | Functional test plan | Version 1.0) Tj ET
+BT /F1 7.4 Tf 0 g 1 0 0 1 24 547 Tm (Test team: Barandino, Syra Jane; Baribo, Maryleen; Cabrera, Lianne Jade; Martizano, John Lloyd; Santiago, Teodorico) Tj ET
+BT /F1 7.4 Tf 0 g 1 0 0 1 24 537 Tm (Environment: non-production/demo only. Confirm the selected database. Use active demo accounts and fictional documents/payment references; never enter real learner health details or payment) Tj ET
+BT /F1 7.4 Tf 0 g 1 0 0 1 24 528 Tm (credentials.) Tj ET
+BT /F1 7.4 Tf 0 g 1 0 0 1 24 518 Tm (Sample data: Demo Learner A, ABA Communication. Status coverage: enrollment Pending/In Review/Incomplete/Changes Requested/Approved - Payment Due/Enrolled; sessions) Tj ET
+BT /F1 7.4 Tf 0 g 1 0 0 1 24 509 Tm (Requested/Confirmed/Rescheduled/Completed/Cancelled/Changes Requested; payments Due/Overdue/Submitted/Paid.) Tj ET
+BT /F1 7.4 Tf 0 g 1 0 0 1 24 499 Tm (Build: Passed. Functional UI cases: Not Run; no automated test project was found.) Tj ET
+BT /F1 7.4 Tf 0 g 1 0 0 1 24 490 Tm (Manual UI workflows remain unexecuted.) Tj ET
+0.5 w 0 G
+24 477 m 768 477 l S
+24 452 m 768 452 l S
+24 412.2 m 768 412.2 l S
+24 372.4 m 768 372.4 l S
+24 332.6 m 768 332.6 l S
+24 292.8 m 768 292.8 l S
+24 253 m 768 253 l S
+24 213.2 m 768 213.2 l S
+24 477 m 24 213.2 l S
+68 477 m 68 213.2 l S
+134 477 m 134 213.2 l S
+238 477 m 238 213.2 l S
+389 477 m 389 213.2 l S
+540 477 m 540 213.2 l S
+690 477 m 690 213.2 l S
+768 477 m 768 213.2 l S
+BT /F2 7 Tf 0 g 1 0 0 1 28 467 Tm (Test Case) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 28 458.6 Tm (No.) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 72 467 Tm (Module) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 138 467 Tm (Test Case Description) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 242 467 Tm (Test Steps) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 393 467 Tm (Expected Result) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 544 467 Tm (Actual Result) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 694 467 Tm (Status) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 442.5 Tm (TC-01) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 442.5 Tm (Access) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 442.5 Tm (Sign in with a valid parent) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 434.3 Tm (account, then sign out.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 426.1 Tm (Assigned to: Barandino,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 417.9 Tm (Syra Jane) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 442.5 Tm (Sign in with the demo parent account.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 434.3 Tm (Confirm the parent workspace, then sign) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 426.1 Tm (out.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 442.5 Tm (The correct parent workspace opens.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 434.3 Tm (Sign-out returns to sign-in and clears) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 426.1 Tm (the session.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 442.5 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 442.5 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 434.3 Tm () Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 402.7 Tm (TC-02) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 402.7 Tm (Enrollment) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 402.7 Tm (Submit an enrollment with) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 394.5 Tm (required documents.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 386.3 Tm (Assigned to: Baribo,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 378.1 Tm (Maryleen) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 402.7 Tm (Submit a valid enrollment with both) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 394.5 Tm (required fictional PDF attachments.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 402.7 Tm (One application and two linked documents) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 394.5 Tm (appear with In Review status;) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 386.3 Tm (confirmation is shown.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 402.7 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 402.7 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 394.5 Tm () Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 362.9 Tm (TC-03) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 362.9 Tm (Enrollment) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 362.9 Tm (Reject invalid enrollment) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 354.7 Tm (attachments.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 346.5 Tm (Assigned to: Cabrera,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 338.3 Tm (Lianne Jade) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 362.9 Tm (Try enrollment with a missing document,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 354.7 Tm (unsupported file, or over-limit file.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 362.9 Tm (Submission is blocked with a clear) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 354.7 Tm (message; no partial enrollment or) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 346.5 Tm (document is saved.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 362.9 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 362.9 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 354.7 Tm () Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 323.1 Tm (TC-04) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 323.1 Tm (Documents) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 323.1 Tm (Review submitted enrollment) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 314.9 Tm (documents.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 306.7 Tm (Assigned to: Martizano,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 298.5 Tm (John Lloyd) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 323.1 Tm (Review a new enrollment and open each) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 314.9 Tm (attached document.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 323.1 Tm (Correct learner/type is shown and valid) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 314.9 Tm (sample PDF opens; no placeholder is) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 306.7 Tm (accepted.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 323.1 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 323.1 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 314.9 Tm () Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 283.3 Tm (TC-05) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 283.3 Tm (Documents) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 283.3 Tm (Request replacement for a) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 275.1 Tm (submitted document.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 266.9 Tm (Assigned to: Santiago,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 258.7 Tm (Teodorico) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 283.3 Tm (Request replacement for a submitted) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 275.1 Tm (document.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 283.3 Tm (Document and enrollment show Changes) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 275.1 Tm (Requested; parent receives a) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 266.9 Tm (notification.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 283.3 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 283.3 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 275.1 Tm () Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 243.5 Tm (TC-06) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 243.5 Tm (Documents) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 243.5 Tm (Replace and resubmit a) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 235.3 Tm (requested document.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 227.1 Tm (Assigned to: Barandino,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 218.9 Tm (Syra Jane) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 243.5 Tm (Replace the requested document and) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 235.3 Tm (resubmit enrollment.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 243.5 Tm (New document is linked to the same) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 235.3 Tm (parent/enrollment; status returns to In) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 227.1 Tm (Review.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 243.5 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 243.5 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 235.3 Tm () Tj ET
+BT /F1 7 Tf 0 g 1 0 0 1 24 22 Tm (LearnEase System Test Cases | Page 1) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 6432 >>
+stream
+BT /F2 15 Tf 0 g 1 0 0 1 24 580 Tm (Test Cases and Results \(continued\)) Tj ET
+0.5 w 0 G
+24 552 m 768 552 l S
+24 527 m 768 527 l S
+24 487.2 m 768 487.2 l S
+24 447.4 m 768 447.4 l S
+24 407.6 m 768 407.6 l S
+24 367.8 m 768 367.8 l S
+24 328 m 768 328 l S
+24 288.2 m 768 288.2 l S
+24 552 m 24 288.2 l S
+68 552 m 68 288.2 l S
+134 552 m 134 288.2 l S
+238 552 m 238 288.2 l S
+389 552 m 389 288.2 l S
+540 552 m 540 288.2 l S
+690 552 m 690 288.2 l S
+768 552 m 768 288.2 l S
+BT /F2 7 Tf 0 g 1 0 0 1 28 542 Tm (Test Case) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 28 533.6 Tm (No.) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 72 542 Tm (Module) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 138 542 Tm (Test Case Description) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 242 542 Tm (Test Steps) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 393 542 Tm (Expected Result) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 544 542 Tm (Actual Result) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 694 542 Tm (Status) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 517.5 Tm (TC-07) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 517.5 Tm (Enrollment) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 517.5 Tm (Prevent approval before) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 509.3 Tm (document acceptance.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 501.1 Tm (Assigned to: Baribo,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 492.9 Tm (Maryleen) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 517.5 Tm (Attempt to approve enrollment before) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 509.3 Tm (both required documents are accepted.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 517.5 Tm (Approval is rejected; no invoice/learner) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 509.3 Tm (status change is persisted.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 517.5 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 517.5 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 509.3 Tm () Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 477.7 Tm (TC-08) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 477.7 Tm (Billing) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 477.7 Tm (Create enrollment invoice) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 469.5 Tm (after approval.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 461.3 Tm (Assigned to: Cabrera,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 453.1 Tm (Lianne Jade) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 477.7 Tm (Approve a valid reviewed enrollment at) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 469.5 Tm (the quoted amount.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 477.7 Tm (One enrollment invoice is created and) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 469.5 Tm (appears in parent Billing as Due.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 477.7 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 477.7 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 469.5 Tm () Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 437.9 Tm (TC-09) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 437.9 Tm (Billing) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 437.9 Tm (Load eligible learners for) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 429.7 Tm (an additional invoice.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 421.5 Tm (Assigned to: Martizano,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 413.3 Tm (John Lloyd) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 437.9 Tm (Open Create additional invoice with) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 429.7 Tm (enrolled learners in database.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 437.9 Tm (Current eligible enrolled learners) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 429.7 Tm (appear in selector; first option and) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 421.5 Tm (valid category are selected.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 437.9 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 437.9 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 429.7 Tm () Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 398.1 Tm (TC-10) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 398.1 Tm (Billing) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 398.1 Tm (Refresh the eligible) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 389.9 Tm (learner selector.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 381.7 Tm (Assigned to: Santiago,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 373.5 Tm (Teodorico) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 398.1 Tm (Refresh external/database changes, then) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 389.9 Tm (reopen learner selector.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 398.1 Tm (Dropdown uses current SQL state;) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 389.9 Tm (inactive/unlinked accounts are not) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 381.7 Tm (offered.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 398.1 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 398.1 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 389.9 Tm () Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 358.3 Tm (TC-11) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 358.3 Tm (Billing) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 358.3 Tm (Create an additional) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 350.1 Tm (invoice.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 341.9 Tm (Assigned to: Barandino,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 333.7 Tm (Syra Jane) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 358.3 Tm (Create an additional invoice with valid) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 350.1 Tm (category, amount, and reason.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 358.3 Tm (Invoice is Due, linked to the chosen) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 350.1 Tm (learner/parent, visible in billing, and) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 341.9 Tm (notification is sent.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 358.3 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 358.3 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 350.1 Tm () Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 318.5 Tm (TC-12) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 318.5 Tm (Billing) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 318.5 Tm (Submit payment reference) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 310.3 Tm (and proof.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 302.1 Tm (Assigned to: Baribo,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 293.9 Tm (Maryleen) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 318.5 Tm (Open Billing and submit a reference plus) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 310.3 Tm (the fictional proof PDF.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 318.5 Tm (Invoice becomes Submitted;) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 310.3 Tm (reference/proof display for admin; both) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 302.1 Tm (parties are notified.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 318.5 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 318.5 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 310.3 Tm () Tj ET
+BT /F1 7 Tf 0 g 1 0 0 1 24 22 Tm (LearnEase System Test Cases | Page 2) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 6363 >>
+stream
+BT /F2 15 Tf 0 g 1 0 0 1 24 580 Tm (Test Cases and Results \(continued\)) Tj ET
+0.5 w 0 G
+24 552 m 768 552 l S
+24 527 m 768 527 l S
+24 487.2 m 768 487.2 l S
+24 447.4 m 768 447.4 l S
+24 407.6 m 768 407.6 l S
+24 367.8 m 768 367.8 l S
+24 328 m 768 328 l S
+24 288.2 m 768 288.2 l S
+24 552 m 24 288.2 l S
+68 552 m 68 288.2 l S
+134 552 m 134 288.2 l S
+238 552 m 238 288.2 l S
+389 552 m 389 288.2 l S
+540 552 m 540 288.2 l S
+690 552 m 690 288.2 l S
+768 552 m 768 288.2 l S
+BT /F2 7 Tf 0 g 1 0 0 1 28 542 Tm (Test Case) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 28 533.6 Tm (No.) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 72 542 Tm (Module) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 138 542 Tm (Test Case Description) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 242 542 Tm (Test Steps) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 393 542 Tm (Expected Result) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 544 542 Tm (Actual Result) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 694 542 Tm (Status) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 517.5 Tm (TC-13) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 517.5 Tm (Billing) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 517.5 Tm (Verify submitted payment) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 509.3 Tm (proof.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 501.1 Tm (Assigned to: Cabrera,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 492.9 Tm (Lianne Jade) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 517.5 Tm (Open submitted proof; verify payment,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 509.3 Tm (then review parent Billing.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 517.5 Tm (Sample proof opens; invoice becomes) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 509.3 Tm (Paid; linked enrollment/learner) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 501.1 Tm (finalizes as Enrolled.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 517.5 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 517.5 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 509.3 Tm () Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 477.7 Tm (TC-14) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 477.7 Tm (Billing) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 477.7 Tm (Request correction for) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 469.5 Tm (submitted payment.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 461.3 Tm (Assigned to: Martizano,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 453.1 Tm (John Lloyd) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 477.7 Tm (Request correction for a submitted) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 469.5 Tm (invoice.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 477.7 Tm (Invoice returns to Due; parent is) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 469.5 Tm (notified and can submit corrected proof.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 477.7 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 477.7 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 469.5 Tm () Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 437.9 Tm (TC-15) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 437.9 Tm (Billing) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 437.9 Tm (Prevent marking an unpaid) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 429.7 Tm (invoice Paid.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 421.5 Tm (Assigned to: Santiago,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 413.3 Tm (Teodorico) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 437.9 Tm (Try marking an unpaid Due invoice Paid) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 429.7 Tm (directly.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 437.9 Tm (Decision is rejected; invoice remains) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 429.7 Tm (Due and no enrollment is finalized.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 437.9 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 437.9 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 429.7 Tm () Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 398.1 Tm (TC-16) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 398.1 Tm (Sessions) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 398.1 Tm (Book a session for an) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 389.9 Tm (enrolled learner.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 381.7 Tm (Assigned to: Barandino,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 373.5 Tm (Syra Jane) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 398.1 Tm (Open Book Session for an enrolled) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 389.9 Tm (learner.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 398.1 Tm (Learner, active program, time choices,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 389.9 Tm (and active teachers populate; request) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 381.7 Tm (can be submitted.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 398.1 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 398.1 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 389.9 Tm () Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 358.3 Tm (TC-17) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 358.3 Tm (Sessions) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 358.3 Tm (Confirm or reschedule a) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 350.1 Tm (requested session.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 341.9 Tm (Assigned to: Baribo,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 333.7 Tm (Maryleen) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 358.3 Tm (Review a Requested session and) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 350.1 Tm (confirm/reschedule with an available) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 341.9 Tm (time.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 358.3 Tm (Session status/date/time persist and) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 350.1 Tm (parent/teacher receive appropriate) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 341.9 Tm (notification.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 358.3 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 358.3 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 350.1 Tm () Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 318.5 Tm (TC-18) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 318.5 Tm (Sessions) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 318.5 Tm (Complete a session and) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 310.3 Tm (record attendance.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 302.1 Tm (Assigned to: Cabrera,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 293.9 Tm (Lianne Jade) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 318.5 Tm (Complete a past confirmed session and) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 310.3 Tm (choose Present/Absent/Late/Excused.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 318.5 Tm (Session becomes Completed and attendance) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 310.3 Tm (is stored on the session.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 318.5 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 318.5 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 310.3 Tm () Tj ET
+BT /F1 7 Tf 0 g 1 0 0 1 24 22 Tm (LearnEase System Test Cases | Page 3) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 6530 >>
+stream
+BT /F2 15 Tf 0 g 1 0 0 1 24 580 Tm (Test Cases and Results \(continued\)) Tj ET
+0.5 w 0 G
+24 552 m 768 552 l S
+24 527 m 768 527 l S
+24 487.2 m 768 487.2 l S
+24 447.4 m 768 447.4 l S
+24 407.6 m 768 407.6 l S
+24 367.8 m 768 367.8 l S
+24 328 m 768 328 l S
+24 288.2 m 768 288.2 l S
+24 552 m 24 288.2 l S
+68 552 m 68 288.2 l S
+134 552 m 134 288.2 l S
+238 552 m 238 288.2 l S
+389 552 m 389 288.2 l S
+540 552 m 540 288.2 l S
+690 552 m 690 288.2 l S
+768 552 m 768 288.2 l S
+BT /F2 7 Tf 0 g 1 0 0 1 28 542 Tm (Test Case) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 28 533.6 Tm (No.) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 72 542 Tm (Module) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 138 542 Tm (Test Case Description) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 242 542 Tm (Test Steps) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 393 542 Tm (Expected Result) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 544 542 Tm (Actual Result) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 694 542 Tm (Status) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 517.5 Tm (TC-19) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 517.5 Tm (Sessions) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 517.5 Tm (Teacher cancels an assigned) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 509.3 Tm (session.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 501.1 Tm (Assigned to: Martizano,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 492.9 Tm (John Lloyd) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 517.5 Tm (Cancel an assigned session with a valid) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 509.3 Tm (reason.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 517.5 Tm (Status/reason persist and parent/admin) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 509.3 Tm (are notified; unauthorized teachers) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 501.1 Tm (cannot cancel it.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 517.5 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 517.5 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 509.3 Tm () Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 477.7 Tm (TC-20) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 477.7 Tm (Sessions) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 477.7 Tm (Parent cancels only their) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 469.5 Tm (own session.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 461.3 Tm (Assigned to: Santiago,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 453.1 Tm (Teodorico) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 477.7 Tm (Cancel own session with a valid reason;) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 469.5 Tm (attempt cancelling another parent) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 461.3 Tm (session.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 477.7 Tm (Own session cancels and other side is) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 469.5 Tm (notified; other parent session is) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 461.3 Tm (denied.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 477.7 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 477.7 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 469.5 Tm () Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 437.9 Tm (TC-21) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 437.9 Tm (Sessions) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 437.9 Tm (Prevent admin session) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 429.7 Tm (cancellation.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 421.5 Tm (Assigned to: Barandino,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 413.3 Tm (Syra Jane) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 437.9 Tm (Attempt to cancel a session as admin.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 437.9 Tm (Admin cancellation is denied; other) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 429.7 Tm (allowed session decisions remain) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 421.5 Tm (available.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 437.9 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 437.9 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 429.7 Tm () Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 398.1 Tm (TC-22) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 398.1 Tm (Progress) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 398.1 Tm (Load completed sessions in) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 389.9 Tm (the progress logger.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 381.7 Tm (Assigned to: Baribo,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 373.5 Tm (Maryleen) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 398.1 Tm (Open progress logger for an assigned) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 389.9 Tm (learner with completed sessions.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 398.1 Tm (Learner and eligible completed-session) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 389.9 Tm (dropdowns populate with) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 381.7 Tm (session/date/attendance.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 398.1 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 398.1 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 389.9 Tm () Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 358.3 Tm (TC-23) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 358.3 Tm (Progress) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 358.3 Tm (Save progress and prevent) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 350.1 Tm (duplicate entries.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 341.9 Tm (Assigned to: Cabrera,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 333.7 Tm (Lianne Jade) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 358.3 Tm (Save progress for a completed session,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 350.1 Tm (then try logging that session again.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 358.3 Tm (Progress is linked to learner/session) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 350.1 Tm (and inherits attendance; duplicate) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 341.9 Tm (session entry is prevented.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 358.3 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 358.3 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 350.1 Tm () Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 318.5 Tm (TC-24) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 318.5 Tm (Progress) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 318.5 Tm (View recorded learner) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 310.3 Tm (progress.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 302.1 Tm (Assigned to: Martizano,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 293.9 Tm (John Lloyd) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 318.5 Tm (Open learner progress after the teacher) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 310.3 Tm (records progress.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 318.5 Tm (Latest goal, achievement, observation,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 310.3 Tm (attendance, and date are visible and) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 302.1 Tm (linked correctly.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 318.5 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 318.5 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 310.3 Tm () Tj ET
+BT /F1 7 Tf 0 g 1 0 0 1 24 22 Tm (LearnEase System Test Cases | Page 4) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 6808 >>
+stream
+BT /F2 15 Tf 0 g 1 0 0 1 24 580 Tm (Test Cases and Results \(continued\)) Tj ET
+0.5 w 0 G
+24 552 m 768 552 l S
+24 527 m 768 527 l S
+24 487.2 m 768 487.2 l S
+24 447.4 m 768 447.4 l S
+24 407.6 m 768 407.6 l S
+24 367.8 m 768 367.8 l S
+24 328 m 768 328 l S
+24 280 m 768 280 l S
+24 552 m 24 280 l S
+68 552 m 68 280 l S
+134 552 m 134 280 l S
+238 552 m 238 280 l S
+389 552 m 389 280 l S
+540 552 m 540 280 l S
+690 552 m 690 280 l S
+768 552 m 768 280 l S
+BT /F2 7 Tf 0 g 1 0 0 1 28 542 Tm (Test Case) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 28 533.6 Tm (No.) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 72 542 Tm (Module) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 138 542 Tm (Test Case Description) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 242 542 Tm (Test Steps) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 393 542 Tm (Expected Result) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 544 542 Tm (Actual Result) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 694 542 Tm (Status) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 517.5 Tm (TC-25) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 517.5 Tm (Documents) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 517.5 Tm (Upload an additional) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 509.3 Tm (learner document.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 501.1 Tm (Assigned to: Santiago,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 492.9 Tm (Teodorico) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 517.5 Tm (Upload an additional learner document) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 509.3 Tm (from Documents.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 517.5 Tm (Only own learners appear; saved) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 509.3 Tm (attachment is linked to correct) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 501.1 Tm (learner/enrollment.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 517.5 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 517.5 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 509.3 Tm () Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 477.7 Tm (TC-26) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 477.7 Tm (Messaging and) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 469.5 Tm (Notifications) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 477.7 Tm (General-message read status) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 469.5 Tm (in learner context.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 461.3 Tm (Assigned to: Barandino,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 453.1 Tm (Syra Jane) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 477.7 Tm (Send a general message without a) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 469.5 Tm (learner tag and open the learner thread.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 477.7 Tm (Unread count includes general messages;) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 469.5 Tm (opening marks both items Read;) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 461.3 Tm (other-learner messages stay separate.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 477.7 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 477.7 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 469.5 Tm () Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 437.9 Tm (TC-27) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 437.9 Tm (User Management) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 437.9 Tm (Edit a parent or teacher) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 429.7 Tm (account.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 421.5 Tm (Assigned to: Baribo,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 413.3 Tm (Maryleen) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 437.9 Tm (Edit a parent/teacher account name,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 429.7 Tm (email, and phone.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 437.9 Tm (Changes persist; related) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 429.7 Tm (owners/notifications/session identity) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 421.5 Tm (stay correctly linked.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 437.9 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 437.9 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 429.7 Tm () Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 398.1 Tm (TC-28) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 398.1 Tm (Audit and Logs) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 398.1 Tm (Review workflow audit) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 389.9 Tm (history.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 381.7 Tm (Assigned to: Cabrera,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 373.5 Tm (Lianne Jade) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 398.1 Tm (Open audit history after enrollment,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 389.9 Tm (session, payment, and progress changes.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 398.1 Tm (Recent entries show actor, action,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 389.9 Tm (entity, timestamp, and details; access) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 381.7 Tm (is admin-only.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 398.1 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 398.1 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 389.9 Tm () Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 358.3 Tm (TC-29) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 358.3 Tm (Dashboards) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 358.3 Tm (Review role-specific) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 350.1 Tm (dashboards and lists.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 341.9 Tm (Assigned to: Martizano,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 333.7 Tm (John Lloyd) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 358.3 Tm (Open dashboards, filters,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 350.1 Tm (program/resources lists, and) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 341.9 Tm (role-specific learner lists.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 358.3 Tm (Lists reflect role access and status) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 350.1 Tm (filters; empty states explain when no) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 341.9 Tm (eligible data exists.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 358.3 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 358.3 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 350.1 Tm () Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 28 318.5 Tm (TC-30) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 318.5 Tm (Reports and) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 72 310.3 Tm (Operations) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 318.5 Tm (Review reports and) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 310.3 Tm (operations after workflow) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 302.1 Tm (changes.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 293.9 Tm (Assigned to: Santiago,) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 138 285.7 Tm (Teodorico) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 318.5 Tm (Review reports/team/operations after the) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 242 310.3 Tm (end-to-end workflow.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 318.5 Tm (Counts/status totals reflect saved) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 310.3 Tm (records; refresh updates changes without) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 393 302.1 Tm (deleting users.) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 544 318.5 Tm (Not run; see summary) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 318.5 Tm (Not Run) Tj ET
+BT /F1 6.8 Tf 0 g 1 0 0 1 694 310.3 Tm () Tj ET
+BT /F1 7 Tf 0 g 1 0 0 1 24 22 Tm (LearnEase System Test Cases | Page 5) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R >>
+endobj
+16 0 obj
+<< /Length 3658 >>
+stream
+BT /F2 16 Tf 0 g 1 0 0 1 24 580 Tm (Summary of Test Results) Tj ET
+BT /F1 8.5 Tf 0 g 1 0 0 1 24 556 Tm (Build passed; startup smoke passed (AdminOverview opened); 0/30 functional cases executed.) Tj ET
+0.5 w 0 G
+24 548 m 768 548 l S
+24 525 m 768 525 l S
+24 493.4 m 768 493.4 l S
+24 461.8 m 768 461.8 l S
+24 430.2 m 768 430.2 l S
+24 398.6 m 768 398.6 l S
+24 367 m 768 367 l S
+24 335.4 m 768 335.4 l S
+24 303.8 m 768 303.8 l S
+24 272.2 m 768 272.2 l S
+24 240.6 m 768 240.6 l S
+24 548 m 24 240.6 l S
+368 548 m 368 240.6 l S
+480 548 m 480 240.6 l S
+576 548 m 576 240.6 l S
+672 548 m 672 240.6 l S
+768 548 m 768 240.6 l S
+BT /F2 7 Tf 0 g 1 0 0 1 28 538 Tm (Module) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 372 538 Tm (Total Test Cases) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 484 538 Tm (Passed) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 580 538 Tm (Failed) Tj ET
+BT /F2 7 Tf 0 g 1 0 0 1 676 538 Tm (Pass Rate) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 28 515.5 Tm (Access and Dashboards) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 372 515.5 Tm (2) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 484 515.5 Tm (0) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 580 515.5 Tm (0) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 676 515.5 Tm (N/A) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 28 483.9 Tm (Enrollment and Documents) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 372 483.9 Tm (7) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 484 483.9 Tm (0) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 580 483.9 Tm (0) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 676 483.9 Tm (N/A) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 28 452.3 Tm (Billing) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 372 452.3 Tm (8) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 484 452.3 Tm (0) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 580 452.3 Tm (0) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 676 452.3 Tm (N/A) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 28 420.7 Tm (Sessions) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 372 420.7 Tm (6) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 484 420.7 Tm (0) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 580 420.7 Tm (0) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 676 420.7 Tm (N/A) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 28 389.1 Tm (Progress) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 372 389.1 Tm (3) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 484 389.1 Tm (0) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 580 389.1 Tm (0) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 676 389.1 Tm (N/A) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 28 357.5 Tm (Messaging and Notifications) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 372 357.5 Tm (1) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 484 357.5 Tm (0) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 580 357.5 Tm (0) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 676 357.5 Tm (N/A) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 28 325.9 Tm (Admin and Audit) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 372 325.9 Tm (2) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 484 325.9 Tm (0) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 580 325.9 Tm (0) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 676 325.9 Tm (N/A) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 28 294.3 Tm (Reports and Operations) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 372 294.3 Tm (1) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 484 294.3 Tm (0) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 580 294.3 Tm (0) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 676 294.3 Tm (N/A) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 28 262.7 Tm (Total) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 372 262.7 Tm (30) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 484 262.7 Tm (0) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 580 262.7 Tm (0) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 676 262.7 Tm (N/A) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 24 209 Tm (Execution notes: No test project or runnable automated UI tests were found. Manual workflows remain not run.) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 24 187 Tm (Run date: 2026-12-16 Build/version: Build succeeded Environment: LearnEase project) Tj ET
+BT /F1 8 Tf 0 g 1 0 0 1 24 165 Tm (Reviewer: __________________________ Overall result: NOT RUN - functional cases not executed Signature: __________________________) Tj ET
+BT /F1 7 Tf 0 g 1 0 0 1 24 22 Tm (LearnEase System Test Cases | Page 6) Tj ET
+endstream
+endobj
+xref
+0 17
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000148 00000 n 
+0000000218 00000 n 
+0000000293 00000 n 
+0000000429 00000 n 
+0000008197 00000 n 
+0000008333 00000 n 
+0000014817 00000 n 
+0000014954 00000 n 
+0000021370 00000 n 
+0000021508 00000 n 
+0000028091 00000 n 
+0000028229 00000 n 
+0000035090 00000 n 
+0000035228 00000 n 
+trailer
+<< /Size 17 /Root 1 0 R >>
+startxref
+38939
+%%EOF

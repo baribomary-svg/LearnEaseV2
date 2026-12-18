@@ -4,11 +4,87 @@ namespace LearnEase;
 
 internal static class LearnEaseTheme
 {
-    public static readonly Color Navy = Color.Navy;
-    public static readonly Color Blue = Color.RoyalBlue;
-    public static readonly Color Canvas = Color.FromArgb(245, 249, 255);
-    public static readonly Color Border = Color.FromArgb(218, 229, 243);
-    public static readonly Color Text = Color.FromArgb(38, 53, 78);
+    public static readonly Color Navy = Color.FromArgb(20, 38, 76);
+    public static readonly Color Blue = Color.FromArgb(48, 105, 210);
+    public static readonly Color Canvas = Color.FromArgb(245, 247, 251);
+    public static readonly Color Border = Color.FromArgb(222, 229, 239);
+    public static readonly Color Text = Color.FromArgb(38, 50, 70);
+    public static readonly Color MutedText = Color.FromArgb(102, 116, 138);
+    public static readonly Color Sidebar = Color.FromArgb(18, 31, 65);
+    public static readonly Color Surface = Color.White;
+
+    public static void ApplyPortal(Form form)
+    {
+        form.BackColor = Canvas;
+        form.ForeColor = Text;
+        form.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+        form.MinimumSize = new Size(Math.Max(form.MinimumSize.Width, 960), Math.Max(form.MinimumSize.Height, 640));
+        StylePortalControls(form, form);
+    }
+
+    private static void StylePortalControls(Control parent, Form form)
+    {
+        foreach (Control control in parent.Controls)
+        {
+            if (control is Guna.UI2.WinForms.Guna2Panel panel)
+            {
+                var isSidebar = (panel.Name.Equals("panel1", StringComparison.OrdinalIgnoreCase) ||
+                    panel.Name.Equals("panel2", StringComparison.OrdinalIgnoreCase)) &&
+                    panel.Controls.OfType<ButtonBase>().Count() >= 4;
+                if (isSidebar)
+                {
+                    panel.FillColor = Sidebar;
+                    panel.BackColor = Sidebar;
+                }
+                else
+                {
+                    panel.BackColor = Color.Transparent;
+                    panel.BorderRadius = Math.Max(panel.BorderRadius, 10);
+                }
+            }
+
+            if (control is Guna.UI2.WinForms.Guna2Button gunaButton)
+            {
+                gunaButton.BorderRadius = Math.Max(gunaButton.BorderRadius, 8);
+                gunaButton.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+                gunaButton.Cursor = Cursors.Hand;
+                gunaButton.HoverState.FillColor = IsNavigationButton(gunaButton.Parent, form)
+                    ? Color.FromArgb(38, 58, 103)
+                    : Blue;
+            }
+            else if (control is Button button)
+            {
+                button.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+                button.Cursor = Cursors.Hand;
+            }
+
+            if (control is Guna.UI2.WinForms.Guna2TextBox textBox)
+            {
+                textBox.BorderRadius = Math.Max(textBox.BorderRadius, 7);
+                textBox.Font = new Font("Segoe UI", 9.5F);
+                textBox.FocusedState.BorderColor = Blue;
+            }
+            else if (control is Guna.UI2.WinForms.Guna2ComboBox comboBox)
+            {
+                comboBox.BorderRadius = Math.Max(comboBox.BorderRadius, 7);
+                comboBox.Font = new Font("Segoe UI", 9.5F);
+                comboBox.FocusedState.BorderColor = Blue;
+            }
+
+            if (control is Label label && label.ForeColor == Color.DimGray)
+                label.ForeColor = MutedText;
+
+            StylePortalControls(control, form);
+        }
+    }
+
+    private static bool IsNavigationButton(Control? parent, Form form)
+    {
+        if (parent == null) return false;
+        return (parent.Name.Equals("panel1", StringComparison.OrdinalIgnoreCase) ||
+            parent.Name.Equals("panel2", StringComparison.OrdinalIgnoreCase)) &&
+            parent.Controls.OfType<ButtonBase>().Count() >= 4;
+    }
 
     public static void StyleDialog(Form form)
     {

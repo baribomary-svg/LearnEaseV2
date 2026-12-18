@@ -87,6 +87,9 @@
             label25 = new Label();
             label26 = new Label();
             guna2Panel9 = new Guna.UI2.WinForms.Guna2Panel();
+            dgvProgramCapacity = new DataGridView();
+            SubjectName = new DataGridViewTextBoxColumn();
+            LivecountsfromlearnerrecordsUpto8learnersperprogram = new DataGridViewTextBoxColumn();
             label4 = new Label();
             label37 = new Label();
             label33 = new Label();
@@ -96,25 +99,22 @@
             guna2Panel4 = new Guna.UI2.WinForms.Guna2Panel();
             lblScheduleAtGlanceNumOfRequested = new Label();
             label12 = new Label();
-            this.lblScheduleAtGlanceNumOfConfirmed = new Guna.UI2.WinForms.Guna2Panel();
+            lblScheduleAtGlanceNumOfConfirmed = new Guna.UI2.WinForms.Guna2Panel();
             label5 = new Label();
             label8 = new Label();
             label6 = new Label();
             label14 = new Label();
-            dgvProgramCapacity = new DataGridView();
-            SubjectName = new DataGridViewTextBoxColumn();
-            LivecountsfromlearnerrecordsUpto8learnersperprogram = new DataGridViewTextBoxColumn();
             panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)AdminOperationsNotif).BeginInit();
             guna2Panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)AdminOperationsProfDropdown).BeginInit();
             guna2Panel9.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvProgramCapacity).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
             guna2Panel2.SuspendLayout();
             guna2Panel4.SuspendLayout();
-            this.lblScheduleAtGlanceNumOfConfirmed.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvProgramCapacity).BeginInit();
+            lblScheduleAtGlanceNumOfConfirmed.SuspendLayout();
             SuspendLayout();
             // 
             // panel2
@@ -500,8 +500,32 @@
             guna2Panel9.Location = new Point(373, 281);
             guna2Panel9.Name = "guna2Panel9";
             guna2Panel9.ShadowDecoration.CustomizableEdges = customizableEdges26;
-            guna2Panel9.Size = new Size(909, 573);
+            guna2Panel9.Size = new Size(909, 740);
             guna2Panel9.TabIndex = 101;
+            // 
+            // dgvProgramCapacity
+            // 
+            dgvProgramCapacity.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvProgramCapacity.Columns.AddRange(new DataGridViewColumn[] { SubjectName, LivecountsfromlearnerrecordsUpto8learnersperprogram });
+            dgvProgramCapacity.Location = new Point(24, 91);
+            dgvProgramCapacity.Name = "dgvProgramCapacity";
+            dgvProgramCapacity.RowHeadersWidth = 51;
+            dgvProgramCapacity.Size = new Size(866, 624);
+            dgvProgramCapacity.TabIndex = 30;
+            // 
+            // SubjectName
+            // 
+            SubjectName.HeaderText = "Program";
+            SubjectName.MinimumWidth = 6;
+            SubjectName.Name = "SubjectName";
+            SubjectName.Width = 125;
+            // 
+            // LivecountsfromlearnerrecordsUpto8learnersperprogram
+            // 
+            LivecountsfromlearnerrecordsUpto8learnersperprogram.HeaderText = "Enrolled / Capacity";
+            LivecountsfromlearnerrecordsUpto8learnersperprogram.MinimumWidth = 6;
+            LivecountsfromlearnerrecordsUpto8learnersperprogram.Name = "LivecountsfromlearnerrecordsUpto8learnersperprogram";
+            LivecountsfromlearnerrecordsUpto8learnersperprogram.Width = 125;
             // 
             // label4
             // 
@@ -568,7 +592,7 @@
             guna2Panel2.BorderRadius = 10;
             guna2Panel2.BorderThickness = 1;
             guna2Panel2.Controls.Add(guna2Panel4);
-            guna2Panel2.Controls.Add(this.lblScheduleAtGlanceNumOfConfirmed);
+            guna2Panel2.Controls.Add(lblScheduleAtGlanceNumOfConfirmed);
             guna2Panel2.Controls.Add(label6);
             guna2Panel2.Controls.Add(pictureBox4);
             guna2Panel2.Controls.Add(label14);
@@ -577,7 +601,7 @@
             guna2Panel2.Location = new Point(1288, 281);
             guna2Panel2.Name = "guna2Panel2";
             guna2Panel2.ShadowDecoration.CustomizableEdges = customizableEdges32;
-            guna2Panel2.Size = new Size(602, 573);
+            guna2Panel2.Size = new Size(602, 740);
             guna2Panel2.TabIndex = 103;
             // 
             // guna2Panel4
@@ -619,16 +643,16 @@
             // 
             // lblScheduleAtGlanceNumOfConfirmed
             // 
-            this.lblScheduleAtGlanceNumOfConfirmed.BorderRadius = 10;
-            this.lblScheduleAtGlanceNumOfConfirmed.Controls.Add(label5);
-            this.lblScheduleAtGlanceNumOfConfirmed.Controls.Add(label8);
-            this.lblScheduleAtGlanceNumOfConfirmed.CustomizableEdges = customizableEdges29;
-            this.lblScheduleAtGlanceNumOfConfirmed.FillColor = Color.AliceBlue;
-            this.lblScheduleAtGlanceNumOfConfirmed.Location = new Point(35, 241);
-            this.lblScheduleAtGlanceNumOfConfirmed.Name = "lblScheduleAtGlanceNumOfConfirmed";
-            this.lblScheduleAtGlanceNumOfConfirmed.ShadowDecoration.CustomizableEdges = customizableEdges30;
-            this.lblScheduleAtGlanceNumOfConfirmed.Size = new Size(250, 125);
-            this.lblScheduleAtGlanceNumOfConfirmed.TabIndex = 103;
+            lblScheduleAtGlanceNumOfConfirmed.BorderRadius = 10;
+            lblScheduleAtGlanceNumOfConfirmed.Controls.Add(label5);
+            lblScheduleAtGlanceNumOfConfirmed.Controls.Add(label8);
+            lblScheduleAtGlanceNumOfConfirmed.CustomizableEdges = customizableEdges29;
+            lblScheduleAtGlanceNumOfConfirmed.FillColor = Color.AliceBlue;
+            lblScheduleAtGlanceNumOfConfirmed.Location = new Point(35, 241);
+            lblScheduleAtGlanceNumOfConfirmed.Name = "lblScheduleAtGlanceNumOfConfirmed";
+            lblScheduleAtGlanceNumOfConfirmed.ShadowDecoration.CustomizableEdges = customizableEdges30;
+            lblScheduleAtGlanceNumOfConfirmed.Size = new Size(250, 125);
+            lblScheduleAtGlanceNumOfConfirmed.TabIndex = 103;
             // 
             // label5
             // 
@@ -678,30 +702,6 @@
             label14.TabIndex = 6;
             label14.Text = "Schedule at glance";
             // 
-            // dgvProgramCapacity
-            // 
-            dgvProgramCapacity.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvProgramCapacity.Columns.AddRange(new DataGridViewColumn[] { SubjectName, LivecountsfromlearnerrecordsUpto8learnersperprogram });
-            dgvProgramCapacity.Location = new Point(24, 91);
-            dgvProgramCapacity.Name = "dgvProgramCapacity";
-            dgvProgramCapacity.RowHeadersWidth = 51;
-            dgvProgramCapacity.Size = new Size(866, 458);
-            dgvProgramCapacity.TabIndex = 30;
-            // 
-            // SubjectName
-            // 
-            SubjectName.HeaderText = "Program";
-            SubjectName.MinimumWidth = 6;
-            SubjectName.Name = "SubjectName";
-            SubjectName.Width = 125;
-            // 
-            // LivecountsfromlearnerrecordsUpto8learnersperprogram
-            // 
-            LivecountsfromlearnerrecordsUpto8learnersperprogram.HeaderText = "Enrolled / Capacity";
-            LivecountsfromlearnerrecordsUpto8learnersperprogram.MinimumWidth = 6;
-            LivecountsfromlearnerrecordsUpto8learnersperprogram.Name = "LivecountsfromlearnerrecordsUpto8learnersperprogram";
-            LivecountsfromlearnerrecordsUpto8learnersperprogram.Width = 125;
-            // 
             // AdminOperations
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -729,14 +729,14 @@
             ((System.ComponentModel.ISupportInitialize)AdminOperationsProfDropdown).EndInit();
             guna2Panel9.ResumeLayout(false);
             guna2Panel9.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvProgramCapacity).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).EndInit();
             guna2Panel2.ResumeLayout(false);
             guna2Panel2.PerformLayout();
             guna2Panel4.ResumeLayout(false);
             guna2Panel4.PerformLayout();
-            this.lblScheduleAtGlanceNumOfConfirmed.ResumeLayout(false);
-            this.lblScheduleAtGlanceNumOfConfirmed.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvProgramCapacity).EndInit();
+            lblScheduleAtGlanceNumOfConfirmed.ResumeLayout(false);
+            lblScheduleAtGlanceNumOfConfirmed.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }

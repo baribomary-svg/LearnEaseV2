@@ -359,7 +359,7 @@
             guna2Button4.ShadowDecoration.CustomizableEdges = customizableEdges22;
             guna2Button4.Size = new Size(170, 36);
             guna2Button4.TabIndex = 84;
-            guna2Button4.Text = "Add Learner";
+            guna2Button4.Text = "Add Employee";
             // 
             // guna2Button3
             // 

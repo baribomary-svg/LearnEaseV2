@@ -99,7 +99,7 @@
             label4 = new Label();
             label9 = new Label();
             guna2Button4 = new Guna.UI2.WinForms.Guna2Button();
-            guna2Panel9 = new Guna.UI2.WinForms.Guna2Panel();
+            LearnerProgressPanelForMoreMetrics = new Guna.UI2.WinForms.Guna2Panel();
             label17 = new Label();
             label16 = new Label();
             label30 = new Label();
@@ -111,7 +111,7 @@
             label35 = new Label();
             label33 = new Label();
             label34 = new Label();
-            guna2Panel10 = new Guna.UI2.WinForms.Guna2Panel();
+            LearnerProgressPanelForMoreMetrics2 = new Guna.UI2.WinForms.Guna2Panel();
             label13 = new Label();
             guna2Separator5 = new Guna.UI2.WinForms.Guna2Separator();
             guna2Panel3 = new Guna.UI2.WinForms.Guna2Panel();
@@ -139,8 +139,8 @@
             ((System.ComponentModel.ISupportInitialize)TeachersProgressNotif).BeginInit();
             guna2Panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)TeachProgProfDropdown).BeginInit();
-            guna2Panel9.SuspendLayout();
-            guna2Panel10.SuspendLayout();
+            LearnerProgressPanelForMoreMetrics.SuspendLayout();
+            LearnerProgressPanelForMoreMetrics2.SuspendLayout();
             guna2Panel3.SuspendLayout();
             guna2Panel2.SuspendLayout();
             guna2Panel11.SuspendLayout();
@@ -534,30 +534,30 @@
             guna2Button4.TabIndex = 66;
             guna2Button4.Text = "Log Progress";
             // 
-            // guna2Panel9
+            // LearnerProgressPanelForMoreMetrics
             // 
-            guna2Panel9.BackColor = Color.White;
-            guna2Panel9.BorderColor = Color.Transparent;
-            guna2Panel9.BorderRadius = 10;
-            guna2Panel9.BorderThickness = 1;
-            guna2Panel9.Controls.Add(label17);
-            guna2Panel9.Controls.Add(label16);
-            guna2Panel9.Controls.Add(label30);
-            guna2Panel9.Controls.Add(guna2ProgressBar3);
-            guna2Panel9.Controls.Add(guna2ProgressBar2);
-            guna2Panel9.Controls.Add(guna2ProgressBar1);
-            guna2Panel9.Controls.Add(label37);
-            guna2Panel9.Controls.Add(label36);
-            guna2Panel9.Controls.Add(label35);
-            guna2Panel9.Controls.Add(label33);
-            guna2Panel9.Controls.Add(label34);
-            guna2Panel9.CustomizableEdges = customizableEdges77;
-            guna2Panel9.FillColor = Color.LightSteelBlue;
-            guna2Panel9.Location = new Point(385, 307);
-            guna2Panel9.Name = "guna2Panel9";
-            guna2Panel9.ShadowDecoration.CustomizableEdges = customizableEdges78;
-            guna2Panel9.Size = new Size(551, 344);
-            guna2Panel9.TabIndex = 67;
+            LearnerProgressPanelForMoreMetrics.BackColor = Color.White;
+            LearnerProgressPanelForMoreMetrics.BorderColor = Color.Transparent;
+            LearnerProgressPanelForMoreMetrics.BorderRadius = 10;
+            LearnerProgressPanelForMoreMetrics.BorderThickness = 1;
+            LearnerProgressPanelForMoreMetrics.Controls.Add(label17);
+            LearnerProgressPanelForMoreMetrics.Controls.Add(label16);
+            LearnerProgressPanelForMoreMetrics.Controls.Add(label30);
+            LearnerProgressPanelForMoreMetrics.Controls.Add(guna2ProgressBar3);
+            LearnerProgressPanelForMoreMetrics.Controls.Add(guna2ProgressBar2);
+            LearnerProgressPanelForMoreMetrics.Controls.Add(guna2ProgressBar1);
+            LearnerProgressPanelForMoreMetrics.Controls.Add(label37);
+            LearnerProgressPanelForMoreMetrics.Controls.Add(label36);
+            LearnerProgressPanelForMoreMetrics.Controls.Add(label35);
+            LearnerProgressPanelForMoreMetrics.Controls.Add(label33);
+            LearnerProgressPanelForMoreMetrics.Controls.Add(label34);
+            LearnerProgressPanelForMoreMetrics.CustomizableEdges = customizableEdges77;
+            LearnerProgressPanelForMoreMetrics.FillColor = Color.LightSteelBlue;
+            LearnerProgressPanelForMoreMetrics.Location = new Point(385, 307);
+            LearnerProgressPanelForMoreMetrics.Name = "LearnerProgressPanelForMoreMetrics";
+            LearnerProgressPanelForMoreMetrics.ShadowDecoration.CustomizableEdges = customizableEdges78;
+            LearnerProgressPanelForMoreMetrics.Size = new Size(551, 690);
+            LearnerProgressPanelForMoreMetrics.TabIndex = 67;
             // 
             // label17
             // 
@@ -695,33 +695,33 @@
             label34.TabIndex = 5;
             label34.Text = "Current goals";
             // 
-            // guna2Panel10
+            // LearnerProgressPanelForMoreMetrics2
             // 
-            guna2Panel10.BackColor = Color.White;
-            guna2Panel10.BorderColor = Color.Transparent;
-            guna2Panel10.BorderRadius = 10;
-            guna2Panel10.BorderThickness = 1;
-            guna2Panel10.Controls.Add(label13);
-            guna2Panel10.Controls.Add(guna2Separator5);
-            guna2Panel10.Controls.Add(guna2Panel3);
-            guna2Panel10.Controls.Add(label15);
-            guna2Panel10.Controls.Add(label7);
-            guna2Panel10.Controls.Add(guna2Separator4);
-            guna2Panel10.Controls.Add(guna2Panel2);
-            guna2Panel10.Controls.Add(label12);
-            guna2Panel10.Controls.Add(label6);
-            guna2Panel10.Controls.Add(guna2Separator3);
-            guna2Panel10.Controls.Add(guna2Panel11);
-            guna2Panel10.Controls.Add(label42);
-            guna2Panel10.Controls.Add(guna2Separator2);
-            guna2Panel10.Controls.Add(label47);
-            guna2Panel10.CustomizableEdges = customizableEdges85;
-            guna2Panel10.FillColor = Color.LightSteelBlue;
-            guna2Panel10.Location = new Point(954, 307);
-            guna2Panel10.Name = "guna2Panel10";
-            guna2Panel10.ShadowDecoration.CustomizableEdges = customizableEdges86;
-            guna2Panel10.Size = new Size(910, 641);
-            guna2Panel10.TabIndex = 68;
+            LearnerProgressPanelForMoreMetrics2.BackColor = Color.White;
+            LearnerProgressPanelForMoreMetrics2.BorderColor = Color.Transparent;
+            LearnerProgressPanelForMoreMetrics2.BorderRadius = 10;
+            LearnerProgressPanelForMoreMetrics2.BorderThickness = 1;
+            LearnerProgressPanelForMoreMetrics2.Controls.Add(label13);
+            LearnerProgressPanelForMoreMetrics2.Controls.Add(guna2Separator5);
+            LearnerProgressPanelForMoreMetrics2.Controls.Add(guna2Panel3);
+            LearnerProgressPanelForMoreMetrics2.Controls.Add(label15);
+            LearnerProgressPanelForMoreMetrics2.Controls.Add(label7);
+            LearnerProgressPanelForMoreMetrics2.Controls.Add(guna2Separator4);
+            LearnerProgressPanelForMoreMetrics2.Controls.Add(guna2Panel2);
+            LearnerProgressPanelForMoreMetrics2.Controls.Add(label12);
+            LearnerProgressPanelForMoreMetrics2.Controls.Add(label6);
+            LearnerProgressPanelForMoreMetrics2.Controls.Add(guna2Separator3);
+            LearnerProgressPanelForMoreMetrics2.Controls.Add(guna2Panel11);
+            LearnerProgressPanelForMoreMetrics2.Controls.Add(label42);
+            LearnerProgressPanelForMoreMetrics2.Controls.Add(guna2Separator2);
+            LearnerProgressPanelForMoreMetrics2.Controls.Add(label47);
+            LearnerProgressPanelForMoreMetrics2.CustomizableEdges = customizableEdges85;
+            LearnerProgressPanelForMoreMetrics2.FillColor = Color.LightSteelBlue;
+            LearnerProgressPanelForMoreMetrics2.Location = new Point(954, 307);
+            LearnerProgressPanelForMoreMetrics2.Name = "LearnerProgressPanelForMoreMetrics2";
+            LearnerProgressPanelForMoreMetrics2.ShadowDecoration.CustomizableEdges = customizableEdges86;
+            LearnerProgressPanelForMoreMetrics2.Size = new Size(910, 690);
+            LearnerProgressPanelForMoreMetrics2.TabIndex = 68;
             // 
             // label13
             // 
@@ -986,8 +986,8 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1902, 1033);
             Controls.Add(guna2Panel7);
-            Controls.Add(guna2Panel10);
-            Controls.Add(guna2Panel9);
+            Controls.Add(LearnerProgressPanelForMoreMetrics2);
+            Controls.Add(LearnerProgressPanelForMoreMetrics);
             Controls.Add(guna2Button4);
             Controls.Add(guna2Button3);
             Controls.Add(guna2ComboBox2);
@@ -1010,10 +1010,10 @@
             guna2Panel1.ResumeLayout(false);
             guna2Panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)TeachProgProfDropdown).EndInit();
-            guna2Panel9.ResumeLayout(false);
-            guna2Panel9.PerformLayout();
-            guna2Panel10.ResumeLayout(false);
-            guna2Panel10.PerformLayout();
+            LearnerProgressPanelForMoreMetrics.ResumeLayout(false);
+            LearnerProgressPanelForMoreMetrics.PerformLayout();
+            LearnerProgressPanelForMoreMetrics2.ResumeLayout(false);
+            LearnerProgressPanelForMoreMetrics2.PerformLayout();
             guna2Panel3.ResumeLayout(false);
             guna2Panel3.PerformLayout();
             guna2Panel2.ResumeLayout(false);
@@ -1056,7 +1056,7 @@
         private Label label4;
         private Label label9;
         private Guna.UI2.WinForms.Guna2Button guna2Button4;
-        private Guna.UI2.WinForms.Guna2Panel guna2Panel9;
+        private Guna.UI2.WinForms.Guna2Panel LearnerProgressPanelForMoreMetrics;
         private Guna.UI2.WinForms.Guna2ProgressBar guna2ProgressBar3;
         private Guna.UI2.WinForms.Guna2ProgressBar guna2ProgressBar2;
         private Guna.UI2.WinForms.Guna2ProgressBar guna2ProgressBar1;
@@ -1065,7 +1065,7 @@
         private Label label35;
         private Label label33;
         private Label label34;
-        private Guna.UI2.WinForms.Guna2Panel guna2Panel10;
+        private Guna.UI2.WinForms.Guna2Panel LearnerProgressPanelForMoreMetrics2;
         private Guna.UI2.WinForms.Guna2Separator guna2Separator3;
         private Guna.UI2.WinForms.Guna2Panel guna2Panel11;
         private Label label45;

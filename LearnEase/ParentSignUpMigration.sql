@@ -14,13 +14,21 @@ BEGIN
 END;
 GO
 
+IF COL_LENGTH(N'dbo.AppUsers', N'FailedLoginAttempts') IS NULL
+	ALTER TABLE dbo.AppUsers ADD FailedLoginAttempts INT NOT NULL CONSTRAINT DF_AppUsers_FailedLoginAttempts DEFAULT 0;
+GO
+
+IF COL_LENGTH(N'dbo.AppUsers', N'LockoutUntilUtc') IS NULL
+	ALTER TABLE dbo.AppUsers ADD LockoutUntilUtc DATETIME2(0) NULL;
+GO
+
 IF OBJECT_ID(N'dbo.CK_AppUsers_Role', N'C') IS NOT NULL
 BEGIN
 	ALTER TABLE dbo.AppUsers DROP CONSTRAINT CK_AppUsers_Role;
 END;
 GO
 
-ALTER TABLE dbo.AppUsers3x 
+ALTER TABLE dbo.AppUsers
 ADD CONSTRAINT CK_AppUsers_Role
 CHECK (Role IN (N'Admin', N'Parent', N'Teacher', N'Enrollment Officer', N'Coordinator'));
 GO

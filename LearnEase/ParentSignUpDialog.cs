@@ -10,6 +10,12 @@ public partial class ParentSignUpDialog : Form
     {
         InitializeComponent();
         phone.MaxLength = 11;
+        phone.PlaceholderText = "09XXXXXXXXX";
+        phone.AccessibleName = "Mobile number, 11 digits starting with 09";
+        phone.AccessibleDescription = "Use the format 09XXXXXXXXX with digits only.";
+        password.PlaceholderText = "At least 10 characters, upper/lowercase and a number";
+        password.AccessibleDescription = "At least 10 characters, including uppercase, lowercase, and a number.";
+        confirmPassword.PlaceholderText = "Re-enter your password";
         phone.KeyPress += Phone_KeyPress;
         showPassword.CheckedChanged += ShowPassword_CheckedChanged;
         createAccountButton.Click += CreateAccount_Click;

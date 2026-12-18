@@ -13,6 +13,9 @@ namespace LearnEase
         public AdminOverview()
         {
             InitializeComponent();
+            dgvEnrollesByLearningProgram.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvEnrollesByLearningProgram.Location = new Point(20, 96);
+            dgvEnrollesByLearningProgram.Size = new Size(guna2Panel9.ClientSize.Width - 40, guna2Panel9.ClientSize.Height - 112);
             PortalRuntime.Attach(this);
         }
 

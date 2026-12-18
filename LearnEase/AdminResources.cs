@@ -9,14 +9,15 @@ namespace LearnEase
     {
         private const int CardsPerRow = 3;
         private const int CardRowHeight = 470;
-        private List<LearnEaseRecord> visibleResources = new();
+        private IReadOnlyList<LearnEaseRecord> visibleResources = Array.Empty<LearnEaseRecord>();
 
         public AdminResources()
         {
             InitializeComponent();
             ConfigureResourceGrid();
+            ResourceCatalogController.ConfigureAdmin(this);
             PortalRuntime.Attach(this);
-            guna2TextBox1.PlaceholderText = "Search learning resources...";
+            guna2TextBox1.PlaceholderText = "Search title, category, or guide content...";
             guna2TextBox1.TextChanged += (_, _) => RefreshResourceCards();
             dgvResources.CellPainting += dgvResources_CellPainting;
             dgvResources.CellMouseClick += dgvResources_CellMouseClick;
@@ -49,53 +50,22 @@ namespace LearnEase
             dgvResources.DefaultCellStyle.SelectionBackColor = dgvResources.BackgroundColor;
             dgvResources.DefaultCellStyle.SelectionForeColor = Color.FromArgb(34, 57, 84);
             for (var index = 0; index < CardsPerRow; index++)
-                dgvResources.Columns.Add(new DataGridViewTextBoxColumn { Name = $"resourceCard{index}", SortMode = DataGridViewColumnSortMode.NotSortable });
+                dgvResources.Columns.Add(new DataGridViewTextBoxColumn
+                {
+                    AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill,
+                    FillWeight = 100,
+                    MinimumWidth = 280,
+                    Name = $"resourceCard{index}",
+                    SortMode = DataGridViewColumnSortMode.NotSortable
+                });
         }
 
         internal void RefreshResourceCards()
         {
-            if (IsDisposed || dgvResources.IsDisposed) return;
-            var query = guna2TextBox1.Text.Trim();
-            visibleResources = AppServices.GetRecords("Resources")
-                .Where(record => string.IsNullOrWhiteSpace(query) || record.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                    record.Details.Contains(query, StringComparison.OrdinalIgnoreCase) || record.Status.Contains(query, StringComparison.OrdinalIgnoreCase))
-                .ToList();
-
-            dgvResources.SuspendLayout();
-            dgvResources.Rows.Clear();
-            var rowCount = (int)Math.Ceiling(visibleResources.Count / (double)CardsPerRow);
-            for (var rowIndex = 0; rowIndex < rowCount; rowIndex++)
-            {
-                var index = dgvResources.Rows.Add();
-                dgvResources.Rows[index].Height = CardRowHeight;
-                for (var columnIndex = 0; columnIndex < CardsPerRow; columnIndex++)
-                {
-                    var resourceIndex = rowIndex * CardsPerRow + columnIndex;
-                    if (resourceIndex >= visibleResources.Count) continue;
-                    var cell = dgvResources.Rows[index].Cells[columnIndex];
-                    cell.Tag = visibleResources[resourceIndex];
-                    cell.Value = visibleResources[resourceIndex].Name;
-                }
-            }
-            dgvResources.ResumeLayout();
-            dgvResources.Invalidate();
+            if (!IsDisposed) ResourceCatalogController.Refresh(this);
         }
 
-        internal void CreateResource()
-        {
-            using var dialog = new ResourceEditorDialog();
-            if (dialog.ShowDialog(this) != DialogResult.OK) return;
-            try
-            {
-                AppServices.AddRecord("Resources", dialog.ResourceTitle,
-                    $"Category: {dialog.Category.Replace(";", ",")}; Content: {dialog.Content.Replace(";", ",")}", "Published");
-                RefreshResourceCards();
-            }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
-            {
-                MessageBox.Show(this, $"The resource could not be saved: {ex.Message}", "Save failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
+        internal void CreateResource() => ResourceCatalogController.CreateResource(this);
 
         private void dgvResources_CellPainting(object? sender, DataGridViewCellPaintingEventArgs e)
         {
@@ -160,7 +130,7 @@ namespace LearnEase
             if (resource == null)
             {
                 using var emptyFont = new Font("Segoe UI", 10F);
-                TextRenderer.DrawText(graphics, "Add a learning resource to fill this card.", emptyFont,
+                TextRenderer.DrawText(graphics, "No guides match these filters. Adjust the search or category, or add a new guide.", emptyFont,
                     new Rectangle(bounds.X + 25, bounds.Y + 230, bounds.Width - 50, 60), Color.FromArgb(110, 125, 143),
                     TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.WordBreak);
             }
@@ -219,7 +189,7 @@ namespace LearnEase
                 AppServices.DeleteRecord(resource.Id);
                 RefreshResourceCards();
             }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
             {
                 MessageBox.Show(this, $"The resource could not be deleted: {ex.Message}", "Delete failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }

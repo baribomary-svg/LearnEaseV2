@@ -36,6 +36,14 @@ IF COL_LENGTH(N'dbo.AppUsers', N'Phone') IS NULL
 	ALTER TABLE dbo.AppUsers ADD Phone NVARCHAR(32) NULL;
 GO
 
+IF COL_LENGTH(N'dbo.AppUsers', N'FailedLoginAttempts') IS NULL
+	ALTER TABLE dbo.AppUsers ADD FailedLoginAttempts INT NOT NULL CONSTRAINT DF_AppUsers_FailedLoginAttempts DEFAULT 0;
+GO
+
+IF COL_LENGTH(N'dbo.AppUsers', N'LockoutUntilUtc') IS NULL
+	ALTER TABLE dbo.AppUsers ADD LockoutUntilUtc DATETIME2(0) NULL;
+GO
+
 /* Shared persistence table used by the current LearnEase forms and dashboard queries. */
 IF OBJECT_ID(N'dbo.AppRecords', N'U') IS NULL
 BEGIN
@@ -500,11 +508,11 @@ IF NOT EXISTS (SELECT 1 FROM dbo.AppUsers WHERE Email = N'admin@learnease.com')
 
 IF NOT EXISTS (SELECT 1 FROM dbo.AppUsers WHERE Email = N'teacher@learnease.com')
 	INSERT dbo.AppUsers (FullName, Email, PasswordHash, Role)
-	VALUES (N'Demo Teacher', N'teacher@learnease.com', N'Teacher123!', N'Teacher');
+	VALUES (N'Tessa Mercado', N'teacher@learnease.com', N'Teacher123!', N'Teacher');
 
 IF NOT EXISTS (SELECT 1 FROM dbo.AppUsers WHERE Email = N'parent@learnease.com')
 	INSERT dbo.AppUsers (FullName, Email, PasswordHash, Role, Phone)
-	VALUES (N'Demo Parent', N'parent@learnease.com', N'Parent123!', N'Parent', N'09123456789');
+	VALUES (N'Aileen Santiago', N'parent@learnease.com', N'Parent123!', N'Parent', N'09123456789');
 
 IF NOT EXISTS (SELECT 1 FROM dbo.Programs WHERE Name = N'ABA Communication')
 	INSERT dbo.Programs (Name, Description, MinAge, MaxAge) VALUES (N'ABA Communication', N'Communication and social interaction support.', 3, 12);

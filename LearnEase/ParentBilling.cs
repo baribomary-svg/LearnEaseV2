@@ -21,21 +21,31 @@ namespace LearnEase
             if (e.RowIndex < 0 || e.ColumnIndex < 0 || dgvParentBilling.Columns[e.ColumnIndex].Name != "Action") return;
 
             var row = dgvParentBilling.Rows[e.RowIndex];
-            if (!string.Equals(row.Cells[e.ColumnIndex].Value?.ToString(), "Submit reference", StringComparison.OrdinalIgnoreCase) ||
+            if (!string.Equals(row.Cells[e.ColumnIndex].Value?.ToString(), "Submit payment", StringComparison.OrdinalIgnoreCase) ||
                 row.Tag is not string recordId) return;
 
-            using var dialog = new RecordDialog("Payment reference number", "Optional transaction notes");
+            var invoice = AppServices.GetRecords("Payments").FirstOrDefault(record => record.Id.Equals(recordId, StringComparison.OrdinalIgnoreCase));
+            if (invoice == null)
+            {
+                ThemedMessageBox.Show("This invoice is no longer available. Refresh billing and try again.", "Invoice unavailable",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using var dialog = new PaymentSubmissionDialog(invoice);
             if (dialog.ShowDialog(this) != DialogResult.OK) return;
             try
             {
-                if (!AppServices.SubmitPaymentReference(recordId, dialog.RecordName, out var error, dialog.RecordDetails))
+                if (!AppServices.SubmitPaymentReference(recordId, dialog.Reference, out var error, dialog.Notes,
+                        dialog.ProofFileName, dialog.ProofContent))
                 {
-                    ThemedMessageBox.Show(error, "Payment reference not saved", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    ThemedMessageBox.Show(error, "Payment not submitted", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
                 PortalRuntime.Refresh(this);
-                ThemedMessageBox.Show("Your payment reference was submitted for verification.", "Payment submitted", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                ThemedMessageBox.Show("Your payment information was submitted. The invoice will be marked Paid after an administrator verifies it.",
+                    "Payment submitted", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (IOException ex)
             {

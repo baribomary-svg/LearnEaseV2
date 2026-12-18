@@ -17,6 +17,29 @@ namespace LearnEase
             InitializeComponent();
             ConfigureDynamicDataGrids();
             PortalRuntime.Attach(this);
+            FillProgressNotesPanel();
+            guna2Panel7.Resize += (_, _) => FillProgressNotesPanel();
+            foreach (var metric in new Control[] { label16, label17, guna2Panel4 })
+            {
+                metric.Cursor = Cursors.Hand;
+                metric.AccessibleName = "Open sessions for all learners";
+                metric.Click += (_, _) => PortalRuntime.Activate(this, btnParentSession);
+            }
+        }
+
+        private void FillProgressNotesPanel()
+        {
+            panelthatyouneedtohavethedgvsitrightit.Bounds = new Rectangle(16, 93,
+                Math.Max(1, guna2Panel7.ClientSize.Width - 32),
+                Math.Max(1, guna2Panel7.ClientSize.Height - 93 - 16));
+            panelthatyouneedtohavethedgvsitrightit.Padding = Padding.Empty;
+            if (panelthatyouneedtohavethedgvsitrightit.Controls.OfType<DataGridView>()
+                .FirstOrDefault(grid => grid.Name == "dgvParentProgressNotes") is not { } notesGrid) return;
+
+            notesGrid.Margin = Padding.Empty;
+            notesGrid.Dock = DockStyle.Fill;
+            panelthatyouneedtohavethedgvsitrightit.PerformLayout();
+            notesGrid.BringToFront();
         }
 
         private void ConfigureDynamicDataGrids()
@@ -26,11 +49,16 @@ namespace LearnEase
             AddGrid(guna2Panel10, "dgvParentUpcomingSessions", new Point(16, 86), new Size(guna2Panel10.Width - 32, guna2Panel10.Height - 102),
                 new[] { ("date", "Date", 16F), ("time", "Time", 16F), ("program", "Program", 23F), ("therapist", "Therapist", 27F), ("status", "Status", 18F) }, "label47", "label46");
 
-            guna2Panel8.Height = 160;
-            foreach (Control child in guna2Panel8.Controls)
+            panelthatyouneedtohavethedgvsitrightit.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            panelthatyouneedtohavethedgvsitrightit.Location = new Point(16, 93);
+            panelthatyouneedtohavethedgvsitrightit.Size = new Size(guna2Panel7.ClientSize.Width - 32,
+                Math.Max(1, guna2Panel7.ClientSize.Height - 93 - 16));
+            panelthatyouneedtohavethedgvsitrightit.Padding = Padding.Empty;
+            foreach (Control child in panelthatyouneedtohavethedgvsitrightit.Controls)
                 child.Visible = false;
-            var notesGrid = CreateGrid("dgvParentProgressNotes", new Point(8, 8), new Size(guna2Panel8.Width - 16, guna2Panel8.Height - 16),
+            var notesGrid = CreateGrid("dgvParentProgressNotes", Point.Empty, panelthatyouneedtohavethedgvsitrightit.ClientSize,
                 ("learner", "Learner", 24F), ("date", "Date", 19F), ("note", "Latest note", 57F));
+            notesGrid.Dock = DockStyle.Fill;
             notesGrid.CellDoubleClick += (_, e) =>
             {
                 if (e.RowIndex < 0 || notesGrid.Rows[e.RowIndex].Tag is not string recordId) return;
@@ -39,7 +67,7 @@ namespace LearnEase
                     MessageBox.Show(this, $"Learner: {record.Name}\nRecorded: {record.CreatedAt:g}\n\n{record.Details}",
                         "Progress note", MessageBoxButtons.OK, MessageBoxIcon.Information);
             };
-            guna2Panel8.Controls.Add(notesGrid);
+            panelthatyouneedtohavethedgvsitrightit.Controls.Add(notesGrid);
         }
 
         private static void AddGrid(Control panel, string name, Point location, Size size,
@@ -98,7 +126,7 @@ namespace LearnEase
             return grid;
         }
 
-        internal void UpdateDashboardEmptyState(bool hasLearner, bool hasPendingApplication, bool hasChangesRequested)
+        internal void UpdateDashboardEmptyState(bool hasLearner, bool hasPendingApplication, bool hasApprovedAwaitingPayment, bool hasChangesRequested)
         {
             guna2CustomGradientPanel1.Visible = hasLearner;
             guna2Panel3.Visible = hasLearner;
@@ -116,8 +144,7 @@ namespace LearnEase
             }
 
             emptyDashboardPanel ??= CreateEmptyDashboardPanel();
-            emptyDashboardPanel.Location = new Point(367, 218);
-            emptyDashboardPanel.Size = new Size(Math.Max(500, ClientSize.Width - 400), Math.Max(360, ClientSize.Height - 260));
+            LayoutEmptyDashboardPanel();
             emptyDashboardPanel.Visible = true;
             emptyDashboardPanel.BringToFront();
 
@@ -125,21 +152,41 @@ namespace LearnEase
             var title = (Label)layout.Controls["emptyTitle"]!;
             var detail = (Label)layout.Controls["emptyDetail"]!;
             var action = (Guna.UI2.WinForms.Guna2Button)layout.Controls["emptyAction"]!;
-            title.Text = hasPendingApplication
-                ? "Your enrollment is being reviewed"
-                : hasChangesRequested ? "Your enrollment needs updates" : "Welcome to the Parents Portal";
-            detail.Text = hasPendingApplication
-                ? "Your learner information was submitted successfully. The center will review it and update your portal when processing is complete."
-                : hasChangesRequested
-                    ? "The center requested changes to your application. Open Enrollment to review its status before submitting the updated information."
-                    : "Your parent account is ready. Submit a learner enrollment to see sessions, progress, and updates here.";
-            action.Text = hasPendingApplication || hasChangesRequested ? "Enrollment" : "Enroll a learner";
+            title.Text = hasApprovedAwaitingPayment
+                ? "Application approved — payment due"
+                : hasPendingApplication
+                    ? "Your enrollment is being reviewed"
+                    : hasChangesRequested ? "Your enrollment needs updates" : "Welcome to the Parents Portal";
+            detail.Text = hasApprovedAwaitingPayment
+                ? "The center approved the application and created an invoice. Open Billing, select this learner, and submit your payment reference. Enrollment is finalized after staff verify the payment."
+                : hasPendingApplication
+                    ? "Your learner information and required documents were submitted. The center will review them and update your portal."
+                    : hasChangesRequested
+                        ? "The center requested changes to your application or documents. Open Enrollment to review the request and resubmit the application."
+                        : "Your parent account is ready. Submit a learner enrollment to see sessions, progress, and updates here.";
+            action.Text = hasApprovedAwaitingPayment ? "Billing" : hasPendingApplication || hasChangesRequested ? "Enrollment" : "Enroll a learner";
+        }
+
+        private void LayoutEmptyDashboardPanel()
+        {
+            if (emptyDashboardPanel == null || emptyDashboardPanel.IsDisposed) return;
+            var host = emptyDashboardPanel.Parent;
+            if (host == null) return;
+            var sidebarWidth = host == this
+                ? Controls.Cast<Control>().FirstOrDefault(control => control.Name.Equals("panel1", StringComparison.OrdinalIgnoreCase))?.Right ?? 340
+                : 0;
+            var left = sidebarWidth + 24;
+            const int top = 128;
+            emptyDashboardPanel.Bounds = new Rectangle(left, top,
+                Math.Max(1, host.ClientSize.Width - left - 24),
+                Math.Max(1, host.ClientSize.Height - top - 24));
         }
 
         private Guna.UI2.WinForms.Guna2Panel CreateEmptyDashboardPanel()
         {
             var card = new Guna.UI2.WinForms.Guna2Panel
             {
+                Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right,
                 BorderRadius = 16,
                 FillColor = Color.White,
                 Padding = new Padding(48),
@@ -187,7 +234,9 @@ namespace LearnEase
             layout.Controls.Add(detail, 0, 1);
             layout.Controls.Add(action, 0, 2);
             card.Controls.Add(layout);
-            Controls.Add(card);
+            var host = Controls.Cast<Control>().FirstOrDefault(control => control.Name == "learnEaseScrollableContent") ?? this;
+            host.Controls.Add(card);
+            host.Resize += (_, _) => LayoutEmptyDashboardPanel();
             return card;
         }
 
@@ -257,6 +306,16 @@ namespace LearnEase
         }
 
         private void guna2Panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void guna2Panel4_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void guna2Panel5_Paint(object sender, PaintEventArgs e)
         {
 
         }

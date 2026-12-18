@@ -13,6 +13,9 @@ internal sealed class UserInterfacePreferences
     public bool ShowNotifications { get; set; } = true;
     public bool ConfirmBeforeLogout { get; set; } = true;
     public bool ShowTableTooltips { get; set; } = true;
+    public bool AutoRefreshMessages { get; set; } = true;
+    public bool ShowNotificationPreviews { get; set; } = true;
+    public bool ReduceMotion { get; set; }
 
     public static void Apply(Form form, UserInterfacePreferences preferences)
     {
@@ -280,7 +283,10 @@ internal static class UserInterfacePreferencesStore
         CompactTables = source.CompactTables,
         ShowNotifications = source.ShowNotifications,
         ConfirmBeforeLogout = source.ConfirmBeforeLogout,
-        ShowTableTooltips = source.ShowTableTooltips
+        ShowTableTooltips = source.ShowTableTooltips,
+        AutoRefreshMessages = source.AutoRefreshMessages,
+        ShowNotificationPreviews = source.ShowNotificationPreviews,
+        ReduceMotion = source.ReduceMotion
     };
 }
 
@@ -293,20 +299,25 @@ internal sealed class SettingsAccessibilityForm : Form
     private readonly CheckBox showTableTooltips = new() { Text = "Show helpful table-cell tooltips", AutoSize = true };
     private readonly CheckBox showNotifications = new() { Text = "Enable in-app notifications", AutoSize = true };
     private readonly CheckBox confirmBeforeLogout = new() { Text = "Ask before logging out", AutoSize = true };
+    private readonly CheckBox autoRefreshMessages = new() { Text = "Refresh conversations automatically", AutoSize = true };
+    private readonly CheckBox showNotificationPreviews = new() { Text = "Show message previews in the notification menu", AutoSize = true };
+    private readonly CheckBox reduceMotion = new() { Text = "Reduce interface fade animations", AutoSize = true };
     private readonly Label saveStatus = new() { AutoSize = true, ForeColor = LearnEaseTheme.Text };
 
     public SettingsAccessibilityForm(Form owner)
     {
         this.owner = owner;
         Text = "Settings and Accessibility";
-        StartPosition = FormStartPosition.CenterParent;
+        StartPosition = FormStartPosition.Manual;
         FormBorderStyle = FormBorderStyle.Sizable;
-        ClientSize = new Size(1000, 720);
-        MinimumSize = new Size(860, 620);
+        Bounds = owner.Bounds;
+        ClientSize = owner.ClientSize;
+        MinimumSize = new Size(Math.Min(860, Math.Max(640, owner.Width)), Math.Min(620, Math.Max(480, owner.Height)));
         MaximizeBox = true;
         MinimizeBox = false;
         BackColor = LearnEaseTheme.Canvas;
-        Font = new Font("Bahnschrift", 10F);
+        ForeColor = LearnEaseTheme.Text;
+        Font = new Font("Segoe UI", 9.5F);
 
         var header = new Panel { Dock = DockStyle.Top, Height = 108, BackColor = LearnEaseTheme.Navy, Padding = new Padding(28, 16, 20, 12) };
         header.Controls.Add(new Label
@@ -315,7 +326,7 @@ internal sealed class SettingsAccessibilityForm : Form
             AutoSize = true,
             Location = new Point(28, 20),
             ForeColor = Color.White,
-            Font = new Font("Bahnschrift", 20F, FontStyle.Bold)
+            Font = new Font("Segoe UI", 20F, FontStyle.Bold)
         });
         header.Controls.Add(new Label
         {
@@ -323,10 +334,28 @@ internal sealed class SettingsAccessibilityForm : Form
             AutoSize = true,
             Location = new Point(30, 62),
             ForeColor = Color.FromArgb(220, 232, 255),
-            Font = new Font("Bahnschrift", 10F)
+            Font = new Font("Segoe UI", 9.5F)
         });
 
-        var tabs = new TabControl { Dock = DockStyle.Fill, Padding = new Point(18, 8), Font = new Font("Bahnschrift", 10F) };
+        var tabs = new TabControl
+        {
+            Dock = DockStyle.Fill,
+            Padding = new Point(18, 8),
+            Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
+            BackColor = LearnEaseTheme.Canvas,
+            DrawMode = TabDrawMode.OwnerDrawFixed,
+            ItemSize = new Size(144, 38),
+            SizeMode = TabSizeMode.Fixed,
+            TabStop = true
+        };
+        tabs.DrawItem += DrawSettingsTab;
+        highContrast.CheckedChanged += (_, _) => tabs.Invalidate();
+        tabs.SelectedIndexChanged += (_, _) =>
+        {
+            if (tabs.SelectedTab?.Controls.OfType<FlowLayoutPanel>().FirstOrDefault() is FlowLayoutPanel activeLayout)
+                activeLayout.AutoScrollPosition = Point.Empty;
+            tabs.Focus();
+        };
         var displayTab = new TabPage("Display") { BackColor = LearnEaseTheme.Canvas, Padding = new Padding(22) };
         var accessibilityTab = new TabPage("Accessibility") { BackColor = LearnEaseTheme.Canvas, Padding = new Padding(22) };
         var notificationsTab = new TabPage("Notifications") { BackColor = LearnEaseTheme.Canvas, Padding = new Padding(22) };
@@ -339,25 +368,37 @@ internal sealed class SettingsAccessibilityForm : Form
         displayTab.Controls.Add(displayLayout);
 
         var accessibilityLayout = CreatePageLayout();
-        accessibilityLayout.Controls.Add(CreateSectionTitle("Accessibility options", "Improve contrast and make table data easier to inspect."));
+        accessibilityLayout.Controls.Add(CreateSectionTitle("Accessibility options", "Improve readability, motion comfort, and access to table information."));
         accessibilityLayout.Controls.Add(CreateSettingCard("Color and contrast", "Switches the current portal to a high-contrast system palette.", highContrast));
         accessibilityLayout.Controls.Add(CreateSettingCard("Table descriptions", "Show the full cell text when a table value is shortened to fit.", showTableTooltips));
+        accessibilityLayout.Controls.Add(CreateSettingCard("Motion", "Disable fade transitions when opening settings and returning to the portal.", reduceMotion));
         accessibilityTab.Controls.Add(accessibilityLayout);
 
         var notificationLayout = CreatePageLayout();
-        notificationLayout.Controls.Add(CreateSectionTitle("Notifications and account", "Choose how LearnEase handles account alerts and sign-out."));
+        notificationLayout.Controls.Add(CreateSectionTitle("Notifications and account", "Choose how LearnEase handles account alerts, message privacy, conversation refresh, and sign-out."));
         notificationLayout.Controls.Add(CreateSettingCard("In-app notifications", "The notification bell will show your unread messages and alerts when enabled.", showNotifications));
+        notificationLayout.Controls.Add(CreateSettingCard("Notification previews", "Hide message text in the notification menu; open View details to read it.", showNotificationPreviews));
+        notificationLayout.Controls.Add(CreateSettingCard("Conversation refresh", "Automatically check for incoming messages while the conversation screen is active.", autoRefreshMessages));
         notificationLayout.Controls.Add(CreateSettingCard("Sign-out confirmation", "Ask for confirmation before ending your current session.", confirmBeforeLogout));
         notificationsTab.Controls.Add(notificationLayout);
+        foreach (var tab in tabs.TabPages.OfType<TabPage>())
+        {
+            tab.Resize += (_, _) => ResizeSettingsLayout(tab);
+            ResizeSettingsLayout(tab);
+        }
 
-        var footer = new Panel { Dock = DockStyle.Bottom, Height = 78, BackColor = Color.White, Padding = new Padding(18) };
-        var save = new Button { Text = "Save settings", Width = 132, Height = 42, Anchor = AnchorStyles.Right | AnchorStyles.Top };
-        var cancel = new Button { Text = "Close", Width = 100, Height = 42, Anchor = AnchorStyles.Right | AnchorStyles.Top, DialogResult = DialogResult.Cancel };
-        var restore = new Button { Text = "Restore defaults", Width = 138, Height = 42, Anchor = AnchorStyles.Left | AnchorStyles.Top };
+        var footer = new Panel { Dock = DockStyle.Bottom, Height = 78, BackColor = LearnEaseTheme.Surface, Padding = new Padding(18) };
+        var save = CreateFooterButton("Save settings", 132, true);
+        var cancel = CreateFooterButton("Back to portal", 124, false);
+        cancel.Anchor = AnchorStyles.Right | AnchorStyles.Top;
+        cancel.DialogResult = DialogResult.Cancel;
+        var restore = CreateFooterButton("Restore defaults", 138, false);
+        restore.Anchor = AnchorStyles.Left | AnchorStyles.Top;
         save.Location = new Point(footer.Width - save.Width - 18, 18);
         cancel.Location = new Point(save.Left - cancel.Width - 12, 18);
         restore.Location = new Point(18, 18);
         save.Click += SaveSettings;
+        cancel.Click += (_, _) => Close();
         restore.Click += (_, _) => LoadPreferences(new UserInterfacePreferences(), "Defaults loaded. Save to apply them.");
         footer.Resize += (_, _) =>
         {
@@ -377,6 +418,50 @@ internal sealed class SettingsAccessibilityForm : Form
         UserInterfacePreferences.Apply(this, UserInterfacePreferencesStore.LoadForCurrentUser());
     }
 
+    private void DrawSettingsTab(object? sender, DrawItemEventArgs e)
+    {
+        if (sender is not TabControl tabs || e.Index < 0 || e.Index >= tabs.TabPages.Count) return;
+
+        var isSelected = e.Index == tabs.SelectedIndex;
+        var highContrastEnabled = highContrast.Checked;
+        var background = highContrastEnabled
+            ? (isSelected ? SystemColors.Highlight : SystemColors.Window)
+            : (isSelected ? LearnEaseTheme.Surface : LearnEaseTheme.Canvas);
+        var foreground = highContrastEnabled
+            ? (isSelected ? SystemColors.HighlightText : SystemColors.WindowText)
+            : (isSelected ? LearnEaseTheme.Navy : LearnEaseTheme.MutedText);
+        using var brush = new SolidBrush(background);
+        e.Graphics.FillRectangle(brush, e.Bounds);
+        TextRenderer.DrawText(e.Graphics, tabs.TabPages[e.Index].Text, tabs.Font, e.Bounds, foreground,
+            TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+        if (isSelected && !highContrastEnabled)
+        {
+            using var accent = new Pen(LearnEaseTheme.Blue, 3F);
+            e.Graphics.DrawLine(accent, e.Bounds.Left + 18, e.Bounds.Bottom - 2, e.Bounds.Right - 18, e.Bounds.Bottom - 2);
+        }
+        e.DrawFocusRectangle();
+    }
+
+    private static Button CreateFooterButton(string text, int width, bool primary)
+    {
+        var button = new Button
+        {
+            BackColor = primary ? LearnEaseTheme.Blue : LearnEaseTheme.Canvas,
+            FlatStyle = FlatStyle.Flat,
+            Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
+            ForeColor = primary ? Color.White : LearnEaseTheme.Navy,
+            Height = 42,
+            Text = text,
+            UseVisualStyleBackColor = false,
+            Width = width
+        };
+        button.FlatAppearance.BorderColor = LearnEaseTheme.Border;
+        button.FlatAppearance.BorderSize = primary ? 0 : 1;
+        button.FlatAppearance.MouseOverBackColor = primary ? LearnEaseTheme.Navy : Color.FromArgb(232, 239, 249);
+        button.Cursor = Cursors.Hand;
+        return button;
+    }
+
     private static FlowLayoutPanel CreatePageLayout() => new()
     {
         Dock = DockStyle.Fill,
@@ -389,21 +474,49 @@ internal sealed class SettingsAccessibilityForm : Form
 
     private static Control CreateSectionTitle(string title, string description)
     {
-        var panel = new Panel { Width = 900, Height = 74, BackColor = LearnEaseTheme.Canvas, Margin = new Padding(0, 0, 0, 12) };
-        panel.Controls.Add(new Label { Text = title, AutoSize = true, Location = new Point(4, 2), Font = new Font("Bahnschrift", 15F, FontStyle.Bold), ForeColor = LearnEaseTheme.Navy });
-        panel.Controls.Add(new Label { Text = description, AutoSize = true, Location = new Point(5, 37), Font = new Font("Bahnschrift", 10F), ForeColor = LearnEaseTheme.Text });
+        var panel = new Panel { Width = 900, Height = 82, BackColor = LearnEaseTheme.Canvas, Margin = new Padding(0, 0, 0, 12) };
+        panel.Controls.Add(new Label { Text = title, AutoSize = true, Location = new Point(4, 2), Font = new Font("Segoe UI", 15F, FontStyle.Bold), ForeColor = LearnEaseTheme.Navy });
+        panel.Controls.Add(new Label { Text = description, AutoSize = false, Location = new Point(5, 37), Size = new Size(850, 36), Font = new Font("Segoe UI", 9.5F), ForeColor = LearnEaseTheme.Text });
         return panel;
     }
 
     private static Control CreateSettingCard(string title, string description, Control input)
     {
-        var card = new Panel { Width = 900, Height = input is CheckBox ? 112 : 132, BackColor = Color.White, Padding = new Padding(18), Margin = new Padding(0, 0, 0, 14), BorderStyle = BorderStyle.FixedSingle };
-        card.Controls.Add(new Label { Text = title, AutoSize = true, Location = new Point(18, 14), Font = new Font("Bahnschrift", 12F, FontStyle.Bold), ForeColor = LearnEaseTheme.Navy });
-        card.Controls.Add(new Label { Text = description, AutoSize = true, Location = new Point(18, 43), Font = new Font("Bahnschrift", 9.5F), ForeColor = LearnEaseTheme.Text });
-        input.Location = input is CheckBox ? new Point(18, 75) : new Point(18, 76);
+        var card = new Panel { Width = 900, Height = 142, BackColor = LearnEaseTheme.Surface, Padding = new Padding(18), Margin = new Padding(0, 0, 0, 14) };
+        card.Paint += (_, e) => ControlPaint.DrawBorder(e.Graphics, card.ClientRectangle, LearnEaseTheme.Border, ButtonBorderStyle.Solid);
+        card.Controls.Add(new Label { Text = title, AutoSize = true, Location = new Point(18, 12), Font = new Font("Segoe UI", 11F, FontStyle.Bold), ForeColor = LearnEaseTheme.Navy });
+        card.Controls.Add(new Label { Text = description, AutoSize = false, Location = new Point(18, 40), Size = new Size(850, 34), Font = new Font("Segoe UI", 9F), ForeColor = LearnEaseTheme.Text });
+        input.Font = new Font("Segoe UI", 9.5F);
+        input.ForeColor = LearnEaseTheme.Text;
+        input.BackColor = LearnEaseTheme.Surface;
+        if (input is CheckBox checkBox)
+        {
+            checkBox.FlatStyle = FlatStyle.Flat;
+            checkBox.Cursor = Cursors.Hand;
+        }
+        else if (input is ComboBox comboBox)
+        {
+            comboBox.FlatStyle = FlatStyle.Flat;
+        }
+        input.Location = new Point(18, 84);
         input.AccessibleDescription = description;
         card.Controls.Add(input);
         return card;
+    }
+
+    private static void ResizeSettingsLayout(Control tab)
+    {
+        if (tab.Controls.OfType<FlowLayoutPanel>().FirstOrDefault() is not FlowLayoutPanel layout) return;
+        var width = Math.Max(320, tab.ClientSize.Width - tab.Padding.Horizontal - layout.Padding.Horizontal - 8);
+        layout.SuspendLayout();
+        layout.Width = width;
+        foreach (Control section in layout.Controls)
+        {
+            section.Width = width;
+            foreach (Label label in section.Controls.OfType<Label>())
+                if (!label.AutoSize) label.Width = Math.Max(250, width - label.Left - 18);
+        }
+        layout.ResumeLayout();
     }
 
     private void LoadPreferences(UserInterfacePreferences preferences, string status)
@@ -416,6 +529,9 @@ internal sealed class SettingsAccessibilityForm : Form
         showTableTooltips.Checked = preferences.ShowTableTooltips;
         showNotifications.Checked = preferences.ShowNotifications;
         confirmBeforeLogout.Checked = preferences.ConfirmBeforeLogout;
+        autoRefreshMessages.Checked = preferences.AutoRefreshMessages;
+        showNotificationPreviews.Checked = preferences.ShowNotificationPreviews;
+        reduceMotion.Checked = preferences.ReduceMotion;
         saveStatus.Text = status;
     }
 
@@ -428,12 +544,15 @@ internal sealed class SettingsAccessibilityForm : Form
             CompactTables = compactTables.Checked,
             ShowTableTooltips = showTableTooltips.Checked,
             ShowNotifications = showNotifications.Checked,
-            ConfirmBeforeLogout = confirmBeforeLogout.Checked
+            ConfirmBeforeLogout = confirmBeforeLogout.Checked,
+            AutoRefreshMessages = autoRefreshMessages.Checked,
+            ShowNotificationPreviews = showNotificationPreviews.Checked,
+            ReduceMotion = reduceMotion.Checked
         };
         try
         {
             UserInterfacePreferencesStore.SaveForCurrentUser(preferences);
-            UserInterfacePreferences.Apply(owner, preferences);
+            if (!owner.IsDisposed) UserInterfacePreferences.Apply(owner, preferences);
             UserInterfacePreferences.Apply(this, preferences);
             saveStatus.ForeColor = Color.SeaGreen;
             saveStatus.Text = "Settings saved and applied.";

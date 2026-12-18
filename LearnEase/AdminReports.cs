@@ -11,6 +11,11 @@ namespace LearnEase
     public partial class AdminReports : Form
     {
         private readonly PaymentStatusChart paymentStatusChart = new();
+        private readonly Label reportSessionsValue = new();
+        private readonly Label reportProgressValue = new();
+        private readonly Label reportUpcomingValue = new();
+        private readonly Label reportAverageValue = new();
+        private readonly Label reportBalanceValue = new();
 
         public AdminReports()
         {
@@ -32,28 +37,92 @@ namespace LearnEase
         private void ConfigureReportVisuals()
         {
             const int tableWidth = 900;
-            const int reportHeight = 464;
+            const int reportHeight = 386;
+            var summary = new Panel
+            {
+                Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
+                BackColor = Color.White,
+                Location = new Point(17, 82),
+                Name = "pnlReportActivitySummary",
+                Size = new Size(1470, 62)
+            };
+            AddSummaryMetric(summary, reportSessionsValue, "Sessions recorded", 12);
+            AddSummaryMetric(summary, reportProgressValue, "Progress updates", 306);
+            AddSummaryMetric(summary, reportUpcomingValue, "Upcoming sessions", 600);
+            AddSummaryMetric(summary, reportAverageValue, "Average goal progress", 894);
+            AddSummaryMetric(summary, reportBalanceValue, "Outstanding balance", 1188);
+            guna2Panel9.Controls.Add(summary);
+
+            dgvAdminReports.Columns.Clear();
+            dgvAdminReports.Columns.Add(new DataGridViewTextBoxColumn { Name = "learner", HeaderText = "Learner", FillWeight = 22 });
+            dgvAdminReports.Columns.Add(new DataGridViewTextBoxColumn { Name = "program", HeaderText = "Program", FillWeight = 19 });
+            dgvAdminReports.Columns.Add(new DataGridViewTextBoxColumn { Name = "sessions", HeaderText = "Sessions", FillWeight = 13 });
+            dgvAdminReports.Columns.Add(new DataGridViewTextBoxColumn { Name = "progress", HeaderText = "Avg. progress", FillWeight = 15 });
+            dgvAdminReports.Columns.Add(new DataGridViewTextBoxColumn { Name = "paid", HeaderText = "Paid", FillWeight = 15 });
+            dgvAdminReports.Columns.Add(new DataGridViewTextBoxColumn { Name = "balance", HeaderText = "Outstanding", FillWeight = 16 });
+            dgvAdminReports.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvAdminReports.Dock = DockStyle.Fill;
+            dgvAdminReports.RowHeadersVisible = false;
+            dgvAdminReports.ReadOnly = true;
+            dgvAdminReports.AllowUserToAddRows = false;
+            dgvAdminReports.AllowUserToResizeRows = false;
+
             var tableHost = new Panel
             {
                 BackColor = Color.White,
-                Location = new Point(17, 88),
+                Location = new Point(17, 154),
                 Name = "pnlReportCollectionsTable",
                 Size = new Size(tableWidth, reportHeight),
                 Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left
             };
             guna2Panel9.Controls.Remove(dgvAdminReports);
-            dgvAdminReports.Location = Point.Empty;
             tableHost.Controls.Add(dgvAdminReports);
             guna2Panel9.Controls.Add(tableHost);
 
-            paymentStatusChart.Location = new Point(940, 88);
+            paymentStatusChart.Location = new Point(940, 154);
             paymentStatusChart.Name = "paymentStatusChart";
             paymentStatusChart.Size = new Size(546, reportHeight);
             paymentStatusChart.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             paymentStatusChart.AccessibleName = "Bar chart showing invoice counts by payment status";
             guna2Panel9.Controls.Add(paymentStatusChart);
-            SetControlText(guna2Panel9, "label34", "Collections by learner");
-            SetControlText(guna2Panel9, "label33", "Paid totals and outstanding balances, alongside invoice status counts.");
+            SetControlText(guna2Panel9, "label34", "Learner finance and activity");
+            SetControlText(guna2Panel9, "label33", "Enrolled learners, their programs, session volume, progress, and payment position.");
+        }
+
+        private static void AddSummaryMetric(Control host, Label value, string caption, int left)
+        {
+            value.AutoSize = true;
+            value.Font = new Font("Segoe UI", 17F, FontStyle.Bold);
+            value.ForeColor = LearnEaseTheme.Navy;
+            value.Location = new Point(left, 4);
+            value.Text = "0";
+            var title = new Label
+            {
+                AutoSize = true,
+                Font = new Font("Segoe UI", 9F),
+                ForeColor = LearnEaseTheme.MutedText,
+                Location = new Point(left, 36),
+                Text = caption
+            };
+            host.Controls.Add(value);
+            host.Controls.Add(title);
+        }
+
+        internal void UpdateReportSummary(int sessionCount, int progressCount, int upcomingSessionCount, string averageProgress, decimal outstandingBalance)
+        {
+            reportSessionsValue.Text = sessionCount.ToString("N0");
+            reportProgressValue.Text = progressCount.ToString("N0");
+            reportUpcomingValue.Text = upcomingSessionCount.ToString("N0");
+            reportAverageValue.Text = averageProgress;
+            reportBalanceValue.Text = $"₱{outstandingBalance:N2}";
+        }
+
+        internal void UpdateLearnerReport(IEnumerable<(string Learner, string Program, int Sessions, string Progress, decimal Paid, decimal Balance)> rows)
+        {
+            dgvAdminReports.Rows.Clear();
+            foreach (var row in rows)
+                dgvAdminReports.Rows.Add(row.Learner, row.Program, row.Sessions, row.Progress,
+                    $"₱{row.Paid:N2}", $"₱{row.Balance:N2}");
         }
 
         private static void SetControlText(Control parent, string name, string text)

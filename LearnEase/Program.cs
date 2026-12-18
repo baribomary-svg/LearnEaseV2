@@ -28,7 +28,9 @@ namespace LearnEase
             ApplicationConfiguration.Initialize();
             try
             {
-                Application.Run(new Form1());
+                var loginForm = new Form1();
+                loginForm.Show();
+                Application.Run();
             }
             catch (TypeInitializationException ex)
             {

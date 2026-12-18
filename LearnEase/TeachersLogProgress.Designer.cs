@@ -179,7 +179,7 @@
             label3.Name = "label3";
             label3.Size = new Size(112, 24);
             label3.TabIndex = 48;
-            label3.Text = "Attendance : \r\n";
+            label3.Text = "Completed session:";
             // 
             // label4
             // 

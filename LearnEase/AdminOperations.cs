@@ -11,11 +11,134 @@ namespace LearnEase
 {
     public partial class AdminOperations : Form
     {
+        private readonly DataGridView scheduleGrid = new();
+        private readonly Label upcomingValue = new();
+        private readonly Label completedValue = new();
+        private readonly Label reviewValue = new();
+        private readonly Panel metricStrip = new();
+        private readonly Label activityHeading = new();
+
         public AdminOperations()
         {
             InitializeComponent();
             ConfigureCapacityGrid();
+            ConfigureScheduleActivity();
+            ConfigureAuditHistory();
             PortalRuntime.Attach(this);
+        }
+
+        internal void UpdateScheduleDashboard(IEnumerable<(string Learner, string Program, string When, string Therapist, string Status)> rows,
+            int upcomingCount, int completedCount, int pendingCount)
+        {
+            upcomingValue.Text = upcomingCount.ToString("N0");
+            completedValue.Text = completedCount.ToString("N0");
+            reviewValue.Text = pendingCount.ToString("N0");
+            scheduleGrid.Rows.Clear();
+            foreach (var row in rows)
+                scheduleGrid.Rows.Add(row.When, row.Learner, row.Program, row.Therapist, row.Status);
+        }
+
+        private void ConfigureScheduleActivity()
+        {
+            activityHeading.AutoSize = true;
+            activityHeading.Font = new Font("Bahnschrift", 12F, FontStyle.Bold);
+            activityHeading.ForeColor = Color.Navy;
+            activityHeading.Location = new Point(24, 386);
+            activityHeading.Text = "Upcoming sessions · next 14 days";
+            guna2Panel2.Controls.Add(activityHeading);
+
+            metricStrip.BackColor = Color.Transparent;
+            metricStrip.Location = new Point(24, 414);
+            metricStrip.Size = new Size(guna2Panel2.ClientSize.Width - 48, 64);
+            metricStrip.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            metricStrip.Controls.Add(CreateMetricCard("Scheduled", upcomingValue));
+            metricStrip.Controls.Add(CreateMetricCard("Completed this month", completedValue));
+            metricStrip.Controls.Add(CreateMetricCard("Awaiting review", reviewValue));
+            guna2Panel2.Controls.Add(metricStrip);
+
+            scheduleGrid.AllowUserToAddRows = false;
+            scheduleGrid.AllowUserToDeleteRows = false;
+            scheduleGrid.AllowUserToResizeRows = false;
+            scheduleGrid.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            scheduleGrid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            scheduleGrid.BackgroundColor = Color.White;
+            scheduleGrid.BorderStyle = BorderStyle.None;
+            scheduleGrid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            scheduleGrid.ColumnHeadersHeight = 38;
+            scheduleGrid.ColumnHeadersDefaultCellStyle.BackColor = Color.Navy;
+            scheduleGrid.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            scheduleGrid.ColumnHeadersDefaultCellStyle.Font = new Font("Bahnschrift", 9F, FontStyle.Bold);
+            scheduleGrid.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            scheduleGrid.ColumnHeadersDefaultCellStyle.Padding = new Padding(6, 0, 0, 0);
+            scheduleGrid.DefaultCellStyle.BackColor = Color.White;
+            scheduleGrid.DefaultCellStyle.Font = new Font("Segoe UI", 8.5F);
+            scheduleGrid.DefaultCellStyle.ForeColor = Color.FromArgb(38, 50, 70);
+            scheduleGrid.DefaultCellStyle.Padding = new Padding(6, 5, 4, 5);
+            scheduleGrid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(225, 237, 249);
+            scheduleGrid.DefaultCellStyle.SelectionForeColor = Color.Navy;
+            scheduleGrid.EnableHeadersVisualStyles = false;
+            scheduleGrid.GridColor = Color.FromArgb(230, 237, 244);
+            scheduleGrid.MultiSelect = false;
+            scheduleGrid.ReadOnly = true;
+            scheduleGrid.RowHeadersVisible = false;
+            scheduleGrid.RowTemplate.Height = 34;
+            scheduleGrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            scheduleGrid.Location = new Point(24, 490);
+            scheduleGrid.Size = new Size(guna2Panel2.ClientSize.Width - 48, guna2Panel2.ClientSize.Height - 510);
+            scheduleGrid.Columns.Add(new DataGridViewTextBoxColumn { Name = "when", HeaderText = "Date / time", FillWeight = 22 });
+            scheduleGrid.Columns.Add(new DataGridViewTextBoxColumn { Name = "learner", HeaderText = "Learner", FillWeight = 23 });
+            scheduleGrid.Columns.Add(new DataGridViewTextBoxColumn { Name = "program", HeaderText = "Program", FillWeight = 21 });
+            scheduleGrid.Columns.Add(new DataGridViewTextBoxColumn { Name = "therapist", HeaderText = "Therapist", FillWeight = 18 });
+            scheduleGrid.Columns.Add(new DataGridViewTextBoxColumn { Name = "status", HeaderText = "Status", FillWeight = 16 });
+            guna2Panel2.Controls.Add(scheduleGrid);
+            scheduleGrid.BringToFront();
+            metricStrip.BringToFront();
+            activityHeading.BringToFront();
+        }
+
+        private void ConfigureAuditHistory()
+        {
+            var auditButton = new Button
+            {
+                Location = new Point(24, 346),
+                Size = new Size(190, 32),
+                Text = "View audit history",
+                BackColor = Color.Navy,
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Font = new Font("Segoe UI", 9F, FontStyle.Bold),
+                Cursor = Cursors.Hand
+            };
+            auditButton.FlatAppearance.BorderSize = 0;
+            auditButton.Click += (_, _) =>
+            {
+                AppServices.ReloadFromDatabase();
+                using var dialog = new AuditHistoryDialog();
+                dialog.ShowDialog(this);
+            };
+            guna2Panel2.Controls.Add(auditButton);
+            auditButton.BringToFront();
+        }
+
+        private static Panel CreateMetricCard(string caption, Label value)
+        {
+            var card = new Panel { Dock = DockStyle.Left, Width = 170, BackColor = Color.AliceBlue, Margin = new Padding(0, 0, 8, 0) };
+            var title = new Label
+            {
+                Dock = DockStyle.Top,
+                Height = 23,
+                Padding = new Padding(9, 3, 4, 0),
+                Text = caption,
+                ForeColor = Color.FromArgb(82, 116, 153),
+                Font = new Font("Segoe UI", 8F, FontStyle.Bold)
+            };
+            value.Dock = DockStyle.Fill;
+            value.Padding = new Padding(9, 0, 4, 4);
+            value.ForeColor = Color.Navy;
+            value.Font = new Font("Bahnschrift", 13F, FontStyle.Bold);
+            card.Controls.Add(value);
+            card.Controls.Add(title);
+            return card;
         }
 
         private void ConfigureCapacityGrid()

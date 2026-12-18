@@ -5,11 +5,16 @@ namespace LearnEase
     public partial class Form1 : Form
     {
         private string selectedRole = "Parent";
+        private bool _portalOpened;
 
         public Form1()
         {
             InitializeComponent();
-            PortalRuntime.SetLoginForm(this);
+            FormClosed += (_, _) =>
+            {
+                if (!_portalOpened) Application.ExitThread();
+            };
+            Shown += (_, _) => RestoreRememberedSession();
             btnParent.Click += (_, _) => SelectRole("Parent");
             btnTeacher.Click += (_, _) => SelectRole("Teacher");
             btnAdmin.Click += (_, _) => SelectRole("Admin");
@@ -100,15 +105,47 @@ namespace LearnEase
                 MessageBox.Show(ex.Message, "LearnEase could not access data", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            Form destination = selectedRole switch
+            try
+            {
+                AppServices.SaveRememberedSession();
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.ComponentModel.Win32Exception)
+            {
+                MessageBox.Show($"You are signed in, but this device could not save the session for next time.\n\n{ex.Message}",
+                    "Session not remembered", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+
+            OpenSignedInPortal(selectedRole);
+        }
+
+        private void RestoreRememberedSession()
+        {
+            try
+            {
+                if (AppServices.TryRestoreRememberedSession(out var role))
+                    OpenSignedInPortal(role);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or Microsoft.Data.SqlClient.SqlException)
+            {
+                MessageBox.Show($"LearnEase could not restore the saved session. Please sign in normally.\n\n{ex.Message}",
+                    "Session restore unavailable", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void OpenSignedInPortal(string role)
+        {
+            selectedRole = role;
+            SelectRole(role);
+            Form destination = role switch
             {
                 "Admin" => new AdminOverview(),
                 "Teacher" => new TeacherOverview(),
                 _ => new ParentOverview()
             };
-            Hide();
             destination.StartPosition = FormStartPosition.CenterScreen;
             destination.Show();
+            _portalOpened = true;
+            Close();
         }
     }
 }

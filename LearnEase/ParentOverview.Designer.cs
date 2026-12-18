@@ -134,12 +134,7 @@
             label23 = new Label();
             label24 = new Label();
             guna2Panel7 = new Guna.UI2.WinForms.Guna2Panel();
-            label29 = new Label();
-            label28 = new Label();
-            pictureBox4 = new PictureBox();
-            guna2Panel8 = new Guna.UI2.WinForms.Guna2Panel();
-            label26 = new Label();
-            pictureBox3 = new PictureBox();
+            panelthatyouneedtohavethedgvsitrightit = new Guna.UI2.WinForms.Guna2Panel();
             label25 = new Label();
             label27 = new Label();
             guna2Panel9 = new Guna.UI2.WinForms.Guna2Panel();
@@ -179,9 +174,6 @@
             guna2Panel5.SuspendLayout();
             guna2Panel6.SuspendLayout();
             guna2Panel7.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
-            guna2Panel8.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
             guna2Panel9.SuspendLayout();
             guna2Panel10.SuspendLayout();
             guna2Panel12.SuspendLayout();
@@ -442,7 +434,7 @@
             label9.ForeColor = Color.RoyalBlue;
             label9.Location = new Point(369, 32);
             label9.Name = "label9";
-            label9.Size = new Size(463, 23);
+            label9.Size = new Size(454, 23);
             label9.TabIndex = 2;
             label9.Text = "P A R E N T S    P O R T A L   /   O V E R V I E W";
             // 
@@ -492,9 +484,8 @@
             label1.ForeColor = Color.Navy;
             label1.Location = new Point(27, 5);
             label1.Name = "label1";
-            label1.Size = new Size(100, 24);
+            label1.Size = new Size(0, 24);
             label1.TabIndex = 0;
-            label1.Text = "";
             // 
             // ParentOverviewNotif
             // 
@@ -517,7 +508,6 @@
             guna2ComboBox1.Font = new Font("Segoe UI", 10F);
             guna2ComboBox1.ForeColor = Color.FromArgb(68, 88, 112);
             guna2ComboBox1.ItemHeight = 30;
-            guna2ComboBox1.Items.Clear();
             guna2ComboBox1.Location = new Point(1250, 35);
             guna2ComboBox1.Name = "guna2ComboBox1";
             guna2ComboBox1.ShadowDecoration.CustomizableEdges = customizableEdges78;
@@ -540,7 +530,7 @@
             label11.ForeColor = Color.Black;
             label11.Location = new Point(369, 196);
             label11.Name = "label11";
-            label11.Size = new Size(480, 23);
+            label11.Size = new Size(433, 23);
             label11.TabIndex = 12;
             label11.Text = "Your learner's schedule, progress, and account updates.";
             // 
@@ -564,9 +554,8 @@
             label3.ForeColor = Color.RoyalBlue;
             label3.Location = new Point(369, 125);
             label3.Name = "label3";
-            label3.Size = new Size(265, 27);
+            label3.Size = new Size(0, 27);
             label3.TabIndex = 10;
-            label3.Text = "";
             label3.Click += label3_Click;
             // 
             // guna2CustomGradientPanel1
@@ -584,7 +573,7 @@
             guna2CustomGradientPanel1.Location = new Point(369, 234);
             guna2CustomGradientPanel1.Name = "guna2CustomGradientPanel1";
             guna2CustomGradientPanel1.ShadowDecoration.CustomizableEdges = customizableEdges82;
-            guna2CustomGradientPanel1.Size = new Size(1507, 250);
+            guna2CustomGradientPanel1.Size = new Size(1507, 228);
             guna2CustomGradientPanel1.TabIndex = 13;
             guna2CustomGradientPanel1.Paint += guna2CustomGradientPanel1_Paint;
             // 
@@ -599,7 +588,7 @@
             guna2Panel2.Controls.Add(label7);
             guna2Panel2.CustomizableEdges = customizableEdges79;
             guna2Panel2.FillColor = Color.MidnightBlue;
-            guna2Panel2.Location = new Point(1193, 53);
+            guna2Panel2.Location = new Point(1193, 40);
             guna2Panel2.Name = "guna2Panel2";
             guna2Panel2.ShadowDecoration.CustomizableEdges = customizableEdges80;
             guna2Panel2.Size = new Size(295, 155);
@@ -613,7 +602,7 @@
             label12.ForeColor = Color.DodgerBlue;
             label12.Location = new Point(25, 100);
             label12.Name = "label12";
-            label12.Size = new Size(188, 23);
+            label12.Size = new Size(174, 23);
             label12.TabIndex = 14;
             label12.Text = "No upcoming session";
             // 
@@ -625,7 +614,7 @@
             label8.ForeColor = Color.RoyalBlue;
             label8.Location = new Point(17, 49);
             label8.Name = "label8";
-            label8.Size = new Size(131, 45);
+            label8.Size = new Size(52, 45);
             label8.TabIndex = 6;
             label8.Text = "—";
             // 
@@ -649,7 +638,7 @@
             label6.ForeColor = Color.DodgerBlue;
             label6.Location = new Point(37, 167);
             label6.Name = "label6";
-            label6.Size = new Size(480, 23);
+            label6.Size = new Size(441, 23);
             label6.TabIndex = 13;
             label6.Text = "View your learner's sessions, progress, and updates here.";
             label6.Click += label6_Click;
@@ -689,10 +678,10 @@
             guna2Panel3.Controls.Add(label15);
             guna2Panel3.CustomizableEdges = customizableEdges83;
             guna2Panel3.FillColor = Color.MidnightBlue;
-            guna2Panel3.Location = new Point(369, 506);
+            guna2Panel3.Location = new Point(369, 469);
             guna2Panel3.Name = "guna2Panel3";
             guna2Panel3.ShadowDecoration.CustomizableEdges = customizableEdges84;
-            guna2Panel3.Size = new Size(343, 155);
+            guna2Panel3.Size = new Size(362, 155);
             guna2Panel3.TabIndex = 15;
             guna2Panel3.Paint += guna2Panel3_Paint_1;
             // 
@@ -745,11 +734,12 @@
             guna2Panel4.Controls.Add(label18);
             guna2Panel4.CustomizableEdges = customizableEdges85;
             guna2Panel4.FillColor = Color.MidnightBlue;
-            guna2Panel4.Location = new Point(756, 506);
+            guna2Panel4.Location = new Point(737, 469);
             guna2Panel4.Name = "guna2Panel4";
             guna2Panel4.ShadowDecoration.CustomizableEdges = customizableEdges86;
-            guna2Panel4.Size = new Size(343, 155);
+            guna2Panel4.Size = new Size(383, 155);
             guna2Panel4.TabIndex = 16;
+            guna2Panel4.Paint += guna2Panel4_Paint;
             // 
             // label16
             // 
@@ -759,7 +749,7 @@
             label16.ForeColor = Color.AliceBlue;
             label16.Location = new Point(25, 100);
             label16.Name = "label16";
-            label16.Size = new Size(176, 23);
+            label16.Size = new Size(171, 23);
             label16.TabIndex = 14;
             label16.Text = "0 completed sessions";
             // 
@@ -771,7 +761,7 @@
             label17.ForeColor = Color.AliceBlue;
             label17.Location = new Point(17, 49);
             label17.Name = "label17";
-            label17.Size = new Size(32, 45);
+            label17.Size = new Size(40, 45);
             label17.TabIndex = 6;
             label17.Text = "0";
             // 
@@ -798,11 +788,12 @@
             guna2Panel5.Controls.Add(label21);
             guna2Panel5.CustomizableEdges = customizableEdges87;
             guna2Panel5.FillColor = Color.MidnightBlue;
-            guna2Panel5.Location = new Point(1145, 506);
+            guna2Panel5.Location = new Point(1126, 469);
             guna2Panel5.Name = "guna2Panel5";
             guna2Panel5.ShadowDecoration.CustomizableEdges = customizableEdges88;
-            guna2Panel5.Size = new Size(346, 155);
+            guna2Panel5.Size = new Size(377, 155);
             guna2Panel5.TabIndex = 17;
+            guna2Panel5.Paint += guna2Panel5_Paint;
             // 
             // label19
             // 
@@ -812,7 +803,7 @@
             label19.ForeColor = Color.AliceBlue;
             label19.Location = new Point(25, 100);
             label19.Name = "label19";
-            label19.Size = new Size(167, 23);
+            label19.Size = new Size(250, 23);
             label19.TabIndex = 14;
             label19.Text = "No goals have progress records";
             // 
@@ -824,7 +815,7 @@
             label20.ForeColor = Color.AliceBlue;
             label20.Location = new Point(17, 49);
             label20.Name = "label20";
-            label20.Size = new Size(82, 45);
+            label20.Size = new Size(52, 45);
             label20.TabIndex = 6;
             label20.Text = "—";
             // 
@@ -851,10 +842,10 @@
             guna2Panel6.Controls.Add(label24);
             guna2Panel6.CustomizableEdges = customizableEdges89;
             guna2Panel6.FillColor = Color.MidnightBlue;
-            guna2Panel6.Location = new Point(1524, 506);
+            guna2Panel6.Location = new Point(1509, 469);
             guna2Panel6.Name = "guna2Panel6";
             guna2Panel6.ShadowDecoration.CustomizableEdges = customizableEdges90;
-            guna2Panel6.Size = new Size(352, 155);
+            guna2Panel6.Size = new Size(367, 155);
             guna2Panel6.TabIndex = 16;
             guna2Panel6.Paint += guna2Panel6_Paint;
             // 
@@ -866,7 +857,7 @@
             label22.ForeColor = Color.AliceBlue;
             label22.Location = new Point(25, 100);
             label22.Name = "label22";
-            label22.Size = new Size(177, 23);
+            label22.Size = new Size(195, 23);
             label22.TabIndex = 14;
             label22.Text = "0 outstanding payments";
             // 
@@ -878,7 +869,7 @@
             label23.ForeColor = Color.AliceBlue;
             label23.Location = new Point(17, 49);
             label23.Name = "label23";
-            label23.Size = new Size(129, 45);
+            label23.Size = new Size(63, 45);
             label23.TabIndex = 6;
             label23.Text = "₱0";
             // 
@@ -900,90 +891,28 @@
             guna2Panel7.BorderColor = Color.Transparent;
             guna2Panel7.BorderRadius = 10;
             guna2Panel7.BorderThickness = 1;
-            guna2Panel7.Controls.Add(label29);
-            guna2Panel7.Controls.Add(label28);
-            guna2Panel7.Controls.Add(pictureBox4);
-            guna2Panel7.Controls.Add(guna2Panel8);
+            guna2Panel7.Controls.Add(panelthatyouneedtohavethedgvsitrightit);
             guna2Panel7.Controls.Add(label25);
             guna2Panel7.Controls.Add(label27);
             guna2Panel7.CustomizableEdges = customizableEdges93;
             guna2Panel7.FillColor = Color.LightSteelBlue;
-            guna2Panel7.Location = new Point(1448, 677);
+            guna2Panel7.Location = new Point(1448, 630);
             guna2Panel7.Name = "guna2Panel7";
             guna2Panel7.ShadowDecoration.CustomizableEdges = customizableEdges94;
-            guna2Panel7.Size = new Size(428, 344);
+            guna2Panel7.Size = new Size(428, 391);
             guna2Panel7.TabIndex = 18;
             // 
-            // label29
+            // panelthatyouneedtohavethedgvsitrightit
             // 
-            label29.AutoSize = true;
-            label29.BackColor = Color.Transparent;
-            label29.Font = new Font("Rockwell", 10.2F, FontStyle.Italic, GraphicsUnit.Point, 0);
-            label29.ForeColor = Color.Azure;
-            label29.Location = new Point(102, 284);
-            label29.Name = "label29";
-            label29.Size = new Size(79, 20);
-            label29.TabIndex = 18;
-            label29.Text = "Care team";
-            // 
-            // label28
-            // 
-            label28.AutoSize = true;
-            label28.BackColor = Color.Transparent;
-            label28.Font = new Font("Arial Rounded MT Bold", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label28.ForeColor = Color.MidnightBlue;
-            label28.Location = new Point(99, 260);
-            label28.Name = "label28";
-            label28.Size = new Size(201, 23);
-            label28.TabIndex = 17;
-            label28.Text = "Your care team";
-            // 
-            // pictureBox4
-            // 
-            pictureBox4.BackColor = Color.Transparent;
-            pictureBox4.Image = Properties.Resources._823b4c1d_4ab6_4c82_ae73_c27227f0ead3;
-            pictureBox4.Location = new Point(28, 257);
-            pictureBox4.Name = "pictureBox4";
-            pictureBox4.Size = new Size(60, 60);
-            pictureBox4.SizeMode = PictureBoxSizeMode.StretchImage;
-            pictureBox4.TabIndex = 16;
-            pictureBox4.TabStop = false;
-            // 
-            // guna2Panel8
-            // 
-            guna2Panel8.BackColor = Color.Transparent;
-            guna2Panel8.BorderRadius = 10;
-            guna2Panel8.Controls.Add(label26);
-            guna2Panel8.Controls.Add(pictureBox3);
-            guna2Panel8.CustomizableEdges = customizableEdges91;
-            guna2Panel8.FillColor = Color.MidnightBlue;
-            guna2Panel8.Location = new Point(16, 93);
-            guna2Panel8.Name = "guna2Panel8";
-            guna2Panel8.ShadowDecoration.CustomizableEdges = customizableEdges92;
-            guna2Panel8.Size = new Size(393, 143);
-            guna2Panel8.TabIndex = 15;
-            // 
-            // label26
-            // 
-            label26.AutoSize = true;
-            label26.BackColor = Color.Transparent;
-            label26.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label26.ForeColor = Color.Azure;
-            label26.Location = new Point(32, 60);
-            label26.Name = "label26";
-            label26.Size = new Size(242, 23);
-            label26.TabIndex = 15;
-            label26.Text = "No progress observation has been recorded yet.";
-            // 
-            // pictureBox3
-            // 
-            pictureBox3.Image = Properties.Resources._204931c6_2761_4a13_bf78_73b410210697;
-            pictureBox3.Location = new Point(12, 12);
-            pictureBox3.Name = "pictureBox3";
-            pictureBox3.Size = new Size(37, 37);
-            pictureBox3.SizeMode = PictureBoxSizeMode.StretchImage;
-            pictureBox3.TabIndex = 0;
-            pictureBox3.TabStop = false;
+            panelthatyouneedtohavethedgvsitrightit.BackColor = Color.Transparent;
+            panelthatyouneedtohavethedgvsitrightit.BorderRadius = 10;
+            panelthatyouneedtohavethedgvsitrightit.CustomizableEdges = customizableEdges91;
+            panelthatyouneedtohavethedgvsitrightit.FillColor = Color.MidnightBlue;
+            panelthatyouneedtohavethedgvsitrightit.Location = new Point(16, 93);
+            panelthatyouneedtohavethedgvsitrightit.Name = "panelthatyouneedtohavethedgvsitrightit";
+            panelthatyouneedtohavethedgvsitrightit.ShadowDecoration.CustomizableEdges = customizableEdges92;
+            panelthatyouneedtohavethedgvsitrightit.Size = new Size(393, 275);
+            panelthatyouneedtohavethedgvsitrightit.TabIndex = 15;
             // 
             // label25
             // 
@@ -993,7 +922,7 @@
             label25.ForeColor = Color.Azure;
             label25.Location = new Point(16, 53);
             label25.Name = "label25";
-            label25.Size = new Size(333, 23);
+            label25.Size = new Size(377, 23);
             label25.TabIndex = 14;
             label25.Text = "The latest recorded update from your care team";
             // 
@@ -1005,7 +934,7 @@
             label27.ForeColor = Color.CornflowerBlue;
             label27.Location = new Point(16, 19);
             label27.Name = "label27";
-            label27.Size = new Size(332, 34);
+            label27.Size = new Size(279, 34);
             label27.TabIndex = 5;
             label27.Text = "Latest progress note";
             // 
@@ -1028,10 +957,10 @@
             guna2Panel9.Controls.Add(label34);
             guna2Panel9.CustomizableEdges = customizableEdges101;
             guna2Panel9.FillColor = Color.LightSteelBlue;
-            guna2Panel9.Location = new Point(369, 677);
+            guna2Panel9.Location = new Point(369, 630);
             guna2Panel9.Name = "guna2Panel9";
             guna2Panel9.ShadowDecoration.CustomizableEdges = customizableEdges102;
-            guna2Panel9.Size = new Size(449, 344);
+            guna2Panel9.Size = new Size(449, 391);
             guna2Panel9.TabIndex = 19;
             // 
             // guna2ProgressBar3
@@ -1081,7 +1010,7 @@
             label37.ForeColor = Color.MidnightBlue;
             label37.Location = new Point(348, 105);
             label37.Name = "label37";
-            label37.Size = new Size(45, 24);
+            label37.Size = new Size(27, 24);
             label37.TabIndex = 23;
             label37.Text = "—";
             // 
@@ -1093,7 +1022,7 @@
             label36.ForeColor = Color.MidnightBlue;
             label36.Location = new Point(348, 183);
             label36.Name = "label36";
-            label36.Size = new Size(45, 24);
+            label36.Size = new Size(27, 24);
             label36.TabIndex = 22;
             label36.Text = "—";
             // 
@@ -1105,7 +1034,7 @@
             label35.ForeColor = Color.MidnightBlue;
             label35.Location = new Point(348, 258);
             label35.Name = "label35";
-            label35.Size = new Size(45, 24);
+            label35.Size = new Size(27, 24);
             label35.TabIndex = 21;
             label35.Text = "—";
             // 
@@ -1153,7 +1082,7 @@
             label33.ForeColor = Color.Azure;
             label33.Location = new Point(16, 53);
             label33.Name = "label33";
-            label33.Size = new Size(338, 23);
+            label33.Size = new Size(298, 23);
             label33.TabIndex = 14;
             label33.Text = "Latest recorded achievements by goal";
             // 
@@ -1185,10 +1114,10 @@
             guna2Panel10.Controls.Add(label47);
             guna2Panel10.CustomizableEdges = customizableEdges107;
             guna2Panel10.FillColor = Color.LightSteelBlue;
-            guna2Panel10.Location = new Point(824, 677);
+            guna2Panel10.Location = new Point(824, 630);
             guna2Panel10.Name = "guna2Panel10";
             guna2Panel10.ShadowDecoration.CustomizableEdges = customizableEdges108;
-            guna2Panel10.Size = new Size(618, 344);
+            guna2Panel10.Size = new Size(618, 391);
             guna2Panel10.TabIndex = 20;
             // 
             // guna2Panel12
@@ -1213,7 +1142,7 @@
             label64.ForeColor = Color.White;
             label64.Location = new Point(11, 27);
             label64.Name = "label64";
-            label64.Size = new Size(31, 24);
+            label64.Size = new Size(27, 24);
             label64.TabIndex = 27;
             label64.Text = "—";
             // 
@@ -1225,9 +1154,8 @@
             label65.ForeColor = Color.White;
             label65.Location = new Point(5, 3);
             label65.Name = "label65";
-            label65.Size = new Size(44, 24);
+            label65.Size = new Size(0, 24);
             label65.TabIndex = 28;
-            label65.Text = "";
             // 
             // guna2Panel11
             // 
@@ -1250,9 +1178,8 @@
             label45.ForeColor = Color.DarkGreen;
             label45.Location = new Point(27, 3);
             label45.Name = "label45";
-            label45.Size = new Size(98, 21);
+            label45.Size = new Size(0, 21);
             label45.TabIndex = 30;
-            label45.Text = "";
             // 
             // label44
             // 
@@ -1262,9 +1189,8 @@
             label44.ForeColor = Color.MidnightBlue;
             label44.Location = new Point(378, 111);
             label44.Name = "label44";
-            label44.Size = new Size(70, 20);
+            label44.Size = new Size(0, 20);
             label44.TabIndex = 28;
-            label44.Text = "";
             // 
             // label43
             // 
@@ -1274,7 +1200,7 @@
             label43.ForeColor = Color.Azure;
             label43.Location = new Point(78, 125);
             label43.Name = "label43";
-            label43.Size = new Size(210, 20);
+            label43.Size = new Size(167, 20);
             label43.TabIndex = 27;
             label43.Text = "No upcoming session";
             // 
@@ -1286,9 +1212,8 @@
             label42.ForeColor = Color.MidnightBlue;
             label42.Location = new Point(77, 103);
             label42.Name = "label42";
-            label42.Size = new Size(187, 20);
+            label42.Size = new Size(0, 20);
             label42.TabIndex = 26;
-            label42.Text = "";
             // 
             // guna2Separator2
             // 
@@ -1370,10 +1295,6 @@
             guna2Panel6.PerformLayout();
             guna2Panel7.ResumeLayout(false);
             guna2Panel7.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox4).EndInit();
-            guna2Panel8.ResumeLayout(false);
-            guna2Panel8.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
             guna2Panel9.ResumeLayout(false);
             guna2Panel9.PerformLayout();
             guna2Panel10.ResumeLayout(false);
@@ -1438,12 +1359,7 @@
         private Guna.UI2.WinForms.Guna2Panel guna2Panel7;
         private Label label25;
         private Label label27;
-        private Guna.UI2.WinForms.Guna2Panel guna2Panel8;
-        private Label label26;
-        private PictureBox pictureBox3;
-        private Label label28;
-        private PictureBox pictureBox4;
-        private Label label29;
+        private Guna.UI2.WinForms.Guna2Panel panelthatyouneedtohavethedgvsitrightit;
         private Guna.UI2.WinForms.Guna2Panel guna2Panel9;
         private Label label30;
         private Label label33;
